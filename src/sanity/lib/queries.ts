@@ -51,6 +51,7 @@ export const POSTS_SLUGS_QUERY =
 export const POST_QUERY =
   defineQuery(`*[_type == "post" && slug.current == $slug][0]{
   _id,
+  _updatedAt,
   title,
   body,
   mainImage,
@@ -73,7 +74,9 @@ export const POST_QUERY =
   author->{
     name,
     image,
-    slug
+    slug,
+    role,
+    socialLinks,
   },
   relatedPosts[]{
     _key,

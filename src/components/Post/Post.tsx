@@ -78,6 +78,7 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
     _id,
     title: title ?? "",
     publishedAt: publishedAt ?? "",
+    updatedAt: (props as { _updatedAt?: string })._updatedAt,
     author: author as Parameters<typeof generateArticleSchema>[0]["author"],
     mainImage,
     slug: slug ?? undefined,
