@@ -4,8 +4,15 @@ import { siteConfig } from "@/lib/siteConfig";
 interface Author {
   name: string;
   image?: any;
-  jobTitle?: string;
-  url?: string;
+  slug?: { current: string };
+  role?: string;
+  socialLinks?: {
+    youtube?: string;
+    amazon?: string;
+    pinterest?: string;
+    x?: string;
+    facebook?: string;
+  };
 }
 
 interface PostForSchema {
@@ -31,6 +38,14 @@ export function generateArticleSchema(post: PostForSchema) {
   const imageUrl = post.mainImage
     ? urlFor(post.mainImage).width(1200).height(630).url()
     : undefined;
+  const authorSlug = post.author?.slug?.current;
+  const authorUrl = authorSlug
+    ? `${siteConfig.baseUrl}/authors/${authorSlug}`
+    : undefined;
+
+  const s = post.author?.socialLinks;
+  const authorSameAs = [s?.youtube, s?.amazon, s?.pinterest, s?.x, s?.facebook]
+    .filter(Boolean) as string[];
 
   return {
     "@context": "https://schema.org",
@@ -57,14 +72,9 @@ export function generateArticleSchema(post: PostForSchema) {
     author: {
       "@type": "Person",
       name: post.author?.name || siteConfig.creator,
-      ...(post.author?.jobTitle && { jobTitle: post.author.jobTitle }),
-      // FIX: added sameAs array for E-E-A-T signals (AI search + Google trust)
-      sameAs: [
-        siteConfig.amazonLink,
-        siteConfig.youtubeLink,
-        siteConfig.xLink,
-      ].filter(Boolean),
-      ...(post.author?.url && { url: post.author.url }),
+      ...(post.author?.role && { jobTitle: post.author.role }),
+      ...(authorUrl && { url: authorUrl }),
+      ...(authorSameAs.length > 0 && { sameAs: authorSameAs }),
     },
     publisher: {
       "@type": "Organization",
