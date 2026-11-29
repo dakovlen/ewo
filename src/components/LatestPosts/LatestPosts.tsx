@@ -141,9 +141,9 @@ export function LatestPosts({ posts }: Props) {
                     <Link
                       href={`/blog/${post.slug.current}`}
                       className={styles.readMore}
-                      aria-label={`Read more: ${post.title}`}
                     >
                       Read more
+                      <span className={styles.srOnly}>: {post.title}</span>
                       <svg
                         width="14" height="14"
                         viewBox="0 0 24 24"

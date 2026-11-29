@@ -50,21 +50,21 @@ export async function Footer() {
                 {siteConfig.description}
               </p>
 
-              <div className={styles.socials} role="list" aria-label="Social media links">
+              <ul className={styles.socials} role="list" aria-label="Social media links">
                 {socialLinks.map(({ href, Icon, label }) => (
-                  <Link
-                    key={label}
-                    href={href}
-                    role="listitem"
-                    aria-label={`${label} — opens in new tab`}
-                    target={href.startsWith("mailto") ? undefined : "_blank"}
-                    rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                    className={styles.socialLink}
-                  >
-                    <Icon className={styles.socialIcon} aria-hidden="true" />
-                  </Link>
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      aria-label={`${label} — opens in new tab`}
+                      target={href.startsWith("mailto") ? undefined : "_blank"}
+                      rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                      className={styles.socialLink}
+                    >
+                      <Icon className={styles.socialIcon} aria-hidden="true" />
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             {/* Navigate */}
