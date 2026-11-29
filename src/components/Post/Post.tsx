@@ -57,6 +57,7 @@ const extendedComponents: PortableTextComponents = {
 export function Post(props: NonNullable<POST_QUERYResult>) {
   const {
     _id,
+    _updatedAt,
     title,
     author,
     mainImage,
@@ -78,7 +79,7 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
     _id,
     title: title ?? "",
     publishedAt: publishedAt ?? "",
-    updatedAt: (props as { _updatedAt?: string })._updatedAt,
+    updatedAt: _updatedAt,
     author: author as Parameters<typeof generateArticleSchema>[0]["author"],
     mainImage,
     slug: slug ?? undefined,
@@ -96,6 +97,18 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
         day: "numeric",
       })
     : null;
+
+  // Show "Updated" only if the article was revised more than a day after publishing
+  const updatedDate =
+    _updatedAt &&
+    publishedAt &&
+    new Date(_updatedAt).getTime() - new Date(publishedAt).getTime() > 86_400_000
+      ? new Date(_updatedAt).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+      : null;
 
   return (
     <article className={styles.article}>
@@ -119,10 +132,17 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
           {/* Categories + Date */}
           <div className={styles.meta}>
             <Categories categories={categories} />
-            {date && (
-              <time className={styles.date} dateTime={publishedAt ?? ""}>
-                {date}
-              </time>
+            {/* One date only: "Updated" if revised, otherwise "Published" */}
+            {updatedDate ? (
+              <span className={styles.date}>
+                Updated <time dateTime={_updatedAt}>{updatedDate}</time>
+              </span>
+            ) : (
+              date && (
+                <span className={styles.date}>
+                  Published <time dateTime={publishedAt ?? ""}>{date}</time>
+                </span>
+              )
             )}
           </div>
 
@@ -176,9 +196,9 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
       )}
 
       {/* ── Content grid: TOC + Body ───────────────────────────────────────── */}
+      {/* Body comes first in the HTML (search engines and AI read the story
+          before the contents list); CSS still shows the TOC on the left */}
       <div className={styles.contentGrid}>
-        <TableOfContents headings={headings} />
-
         <div className={styles.body}>
           <PortableText value={body} components={extendedComponents} />
 
@@ -194,6 +214,8 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
             documentType="post"
           />
         </div>
+
+        <TableOfContents headings={headings} />
       </div>
     </article>
   );
