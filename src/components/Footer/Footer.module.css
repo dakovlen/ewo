@@ -17,13 +17,6 @@
   margin: 0 auto;
 }
 
-
-/* ── Верхня сітка ─────────────────────────────────────────────
-   Mobile:  1 колонка — все одне під одним
-   Tablet:  2 колонки — brand на всю ширину зверху
-   Desktop: 4 колонки — brand ширша (2.2fr)
-──────────────────────────────────────────────────────────────*/
-
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -230,4 +223,13 @@
   outline: 2px solid var(--ew-gold);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  list-style: none;
+  padding: 0;
 }
