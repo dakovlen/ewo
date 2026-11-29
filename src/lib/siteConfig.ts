@@ -12,7 +12,7 @@ export const siteConfig = {
     "https://www.youtube.com/@ElderlyWisdomMind",
     "https://pinterest.com/SolanVossPro",
     "https://x.com/SolanVoss",
-    "https://www.amazon.de/stores/Solan-Voss/author/B0F8QWL2FP",
+    "https://www.amazon.com/stores/Solan-Voss/author/B0F8QWL2FP",
   ],
 
   fbLink: "https://www.facebook.com/groups/1286296679591129",

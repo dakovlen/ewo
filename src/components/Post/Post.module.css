@@ -147,6 +147,13 @@
     gap: 64px;
     align-items: start;
   }
+
+  /* Body is first in the HTML; pin it to the right column so the
+     TOC (second in the HTML) fills the left column */
+  .body {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 /* ══ BODY (prose) ════════════════════════════════════════════════════════════ */
