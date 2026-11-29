@@ -103,12 +103,7 @@ export async function Author() {
             Written by someone who truly cares
           </h2>
 
-          <p className={styles.bio} itemProp="description">
-            Solan Voss is a thoughtful author and content creator dedicated
-            to uplifting adults 60 and over. Through YouTube, Amazon books,
-            and this blog, he shares practical wisdom, gentle encouragement,
-            and timeless insights rooted in real life experience.
-          </p>
+          <p className={styles.bio} itemProp="description">Solan Voss is a pen name. The stories on this site are drawn from the lives of the author's family and friends; some are composites, and names and details have been changed for privacy.</p>
 
           <blockquote className={styles.pullquote} itemProp="quote">
             <p>
