@@ -1,27 +1,15 @@
 {
   "redirects": [
     {
-      "source": "/can-curiosity-actually-make-you-healthier-lets-dive-in",
-      "destination": "/blog/can-curiosity-actually-make-you-healthier-lets-dive-in",
-      "permanent": true
-    },
-    {
-      "source": "/can-curiosity-actually-make-you-healthier-lets-dive-in/",
-      "destination": "/blog/can-curiosity-actually-make-you-healthier-lets-dive-in",
-      "permanent": true
-    },
-
-    {
       "source": "/when-your-kids-dont-respect-you-do-this-instead-6-powerful-ways-to-reclaim-your-respect",
-      "destination": "/blog/when-your-kids-dont-respect-you-do-this-instead-6-powerful-ways-to-reclaim-your-respect",
+      "destination": "/blog/when-your-kids-don-t-respect-you-do-this-instead-6-powerful-ways-to-reclaim-your-respect",
       "permanent": true
     },
     {
       "source": "/when-your-kids-dont-respect-you-do-this-instead-6-powerful-ways-to-reclaim-your-respect/",
-      "destination": "/blog/when-your-kids-dont-respect-you-do-this-instead-6-powerful-ways-to-reclaim-your-respect",
+      "destination": "/blog/when-your-kids-don-t-respect-you-do-this-instead-6-powerful-ways-to-reclaim-your-respect",
       "permanent": true
     },
-
     {
       "source": "/7-tips-to-help-seniors-sleep-soundly-through-the-night",
       "destination": "/blog/7-tips-to-help-seniors-sleep-soundly-through-the-night",
@@ -32,18 +20,16 @@
       "destination": "/blog/7-tips-to-help-seniors-sleep-soundly-through-the-night",
       "permanent": true
     },
-
     {
       "source": "/5-things-seniors-should-never-say-if-they-want-to-stay-independent-respected",
-      "destination": "/",
+      "destination": "/blog/5-things-seniors-should-never-say-if-they-want-to-stay-independent-and-respected",
       "permanent": true
     },
     {
       "source": "/5-things-seniors-should-never-say-if-they-want-to-stay-independent-respected/",
-      "destination": "/",
+      "destination": "/blog/5-things-seniors-should-never-say-if-they-want-to-stay-independent-and-respected",
       "permanent": true
     },
-
     {
       "source": "/reclaiming-your-joy-how-to-stop-caring-what-others-think-after-60",
       "destination": "/blog/reclaiming-your-joy-how-to-stop-caring-what-others-think-after-60",
@@ -54,7 +40,6 @@
       "destination": "/blog/reclaiming-your-joy-how-to-stop-caring-what-others-think-after-60",
       "permanent": true
     },
-
     {
       "source": "/after-60-do-this-every-morning-to-potentially-live-10-years-longer-5-science-backed-habits",
       "destination": "/blog/after-60-do-this-every-morning-to-potentially-live-10-years-longer-5-science-backed-habits",
@@ -65,18 +50,6 @@
       "destination": "/blog/after-60-do-this-every-morning-to-potentially-live-10-years-longer-5-science-backed-habits",
       "permanent": true
     },
-
-    {
-      "source": "/why-you-dont-need-friends-after-70-6-reasons-to-embrace-independence-live-happier",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/why-you-dont-need-friends-after-70-6-reasons-to-embrace-independence-live-happier/",
-      "destination": "/",
-      "permanent": true
-    },
-
     {
       "source": "/5-foods-that-turn-back-the-clock-after-65",
       "destination": "/blog/5-foods-that-turn-back-the-clock-after-65",
@@ -87,7 +60,6 @@
       "destination": "/blog/5-foods-that-turn-back-the-clock-after-65",
       "permanent": true
     },
-
     {
       "source": "/4-deadly-morning-mistakes-seniors-make-that-quietly-damage-health-and-shorten-life",
       "destination": "/blog/4-deadly-morning-mistakes-seniors-make-that-quietly-damage-health-and-shorten-life",
@@ -141,6 +113,16 @@
     {
       "source": "/blog/2025-scam-alert-protect-seniors-from-six-emerging-fraud-schemes",
       "destination": "/blog/scam-alert-protect-seniors-from-emerging-fraud-schemes",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5-simple-word-search-tricks-to-train-your-memory-after-65",
+      "destination": "/blog/why-word-searches-keep-seniors-mentally-sharp-after-60",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5-simple-word-search-tricks-to-train-your-memory-after-65/",
+      "destination": "/blog/why-word-searches-keep-seniors-mentally-sharp-after-60",
       "permanent": true
     }
   ]
