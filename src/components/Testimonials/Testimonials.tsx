@@ -1,61 +1,75 @@
 import styles from "./Testimonials.module.css";
 
 type Testimonial = {
+  id: string;       // YouTube comment ID
+  videoId: string;
   quote: string;
-  name: string;
-  detail: string;
+  handle: string;   // exactly as shown on YouTube
 };
 
 const testimonials: Testimonial[] = [
   {
+    id: "Ugy32VuNftInTQI_wBJ4AaABAg",
+    videoId: "fLxxo6vFi1E",
     quote:
-      "I found this channel after my husband passed, and the videos gave me a reason to smile again. It feels like talking to a good friend who understands exactly what I'm going through.",
-    name: "Margaret T.",
-    detail: "Reader, age 71",
+      "This is so good… I hear myself and think for goodness sake I sound like my mum! … I'll practice these as my daughter is the love of my life.",
+    handle: "@Diana-007",
   },
   {
+    id: "Ugx3WSPnIQh8tTYbohR4AaABAg",
+    videoId: "fLxxo6vFi1E",
     quote:
-      "The article on reconnecting with adult children changed something for me. I called my son that same evening. We talked for two hours — the first real conversation in years.",
-    name: "Robert H.",
-    detail: "Reader, age 68",
+      "The one gem I did pull out of this is to say: 'I really love hearing your voice, it brightens my day.'",
+    handle: "@aopLib19",
   },
   {
+    id: "UgwudhvRX76yBg6CdWt4AaABAg",
+    videoId: "fLxxo6vFi1E",
     quote:
-      "Finally, content that treats us as capable, thoughtful people — not as fragile or forgetful. The word search books are wonderful, and the advice is genuinely useful.",
-    name: "Dorothy K.",
-    detail: "Reader, age 74",
+      "I learnt to respect more my children when I realized how I treat another person of the same age as my son.",
+    handle: "@mangensukilufya1233",
   },
 ];
+
+// &lc= opens the video with this comment shown first ("Highlighted comment")
+const commentUrl = (t: Testimonial) =>
+  `https://www.youtube.com/watch?v=${t.videoId}&lc=${t.id}`;
 
 export function Testimonials() {
   return (
     <section className={styles.section} aria-labelledby="testimonials-heading">
       <div className={styles.inner}>
-
         <div className={styles.head}>
-          <span className={styles.eyebrow}>What readers say</span>
+          <span className={styles.eyebrow}>From our YouTube community</span>
           <h2 id="testimonials-heading" className={styles.title}>
-            Stories from our community
+            What viewers tell us
           </h2>
         </div>
 
         <div className={styles.grid}>
           {testimonials.map((item) => (
-            <figure key={item.name} className={styles.card}>
+            <figure key={item.id} className={styles.card}>
               <div className={styles.quoteMark} aria-hidden="true">"</div>
 
-              <blockquote className={styles.quote}>
+              <blockquote className={styles.quote} cite={commentUrl(item)}>
                 {item.quote}
               </blockquote>
 
               <figcaption className={styles.author}>
-                <span className={styles.authorName}>{item.name}</span>
-                <span className={styles.authorDetail}>{item.detail}</span>
+                <span className={styles.authorName}>{item.handle}</span>
+                <a
+                  className={styles.authorDetail}
+                  href={commentUrl(item)}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  aria-label={`View ${item.handle}'s comment on YouTube (opens in new tab)`}
+                >
+                  View comment on YouTube →
+                </a>
               </figcaption>
             </figure>
           ))}
         </div>
-
       </div>
     </section>
   );
