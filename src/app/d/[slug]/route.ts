@@ -6,10 +6,10 @@ export const dynamic = "force-dynamic";
 
 // Відсіюємо ботів і прев'ю-краулери — рахуємо лише живих людей.
 const BOT_RE =
-  /bot|crawl|spider|slurp|facebookexternalhit|embedly|quora|pinterest|vkshare|whatsapp|telegram|discord|twitter|linkedin|google|bing|apple|yandex|duckduck/i;
+  /bot|crawl|spider|slurp|facebookexternalhit|embedly|quora|pinterest|vkshare|whatsapp|telegram|discord/i;
 
 // Дістаємо URL завантаженого в Sanity файлу.
-const RESOURCE_QUERY = `*[_type == "resource" && slug.current == $slug][0]{ _id, "fileUrl": file.asset->url }`;
+const RESOURCE_QUERY = `*[_type == "resource" && slug.current == $slug && !(_id in path("drafts.**"))][0]{ _id, "fileUrl": file.asset->url }`;
 
 export async function GET(
   req: NextRequest,
