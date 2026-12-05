@@ -18,6 +18,7 @@ import { redirectType } from "./redirectType";
 import { socialType } from './socialType';
 import { youtubeEmbed } from './blocks/youtubeEmbed';
 import { htmlBlock } from './blocks/htmlBlock';
+import { resourceType } from "./resourceType";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -39,5 +40,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     socialType,
     youtubeEmbed,
     htmlBlock,
+    resourceType,
   ],
 }

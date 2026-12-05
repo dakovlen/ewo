@@ -21,6 +21,8 @@ export const structure: StructureResolver = (S) =>
             .schemaType("siteSettings")
             .documentId("siteSettings")
         ),
+      S.divider(),
+      S.documentTypeListItem("resource").title("Download links"),
       ...S.documentTypeListItems().filter(
         (item) =>
           item.getId() &&
@@ -31,6 +33,7 @@ export const structure: StructureResolver = (S) =>
             "page",
             "faq",
             "siteSettings",
+            "resource",
           ].includes(item.getId()!)
       ),
     ]);
