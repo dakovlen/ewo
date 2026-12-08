@@ -129,6 +129,16 @@
       "source": "/blog/stronger-than-family-6-essential-pillars-of-support-after-60",
       "destination": "/blog/why-many-seniors-feel-lonely-and-3-ways-to-stop-the-cycle",
       "permanent": true
+    },
+    { 
+      "source": "/blog/deadly-bedtime-habits-after-70-what-seniors-must-avoid-for-longer-life",
+      "destination": "/blog/7-tips-to-help-seniors-sleep-soundly-through-the-night",
+      "permanent": true
+    },
+    {
+      "source": "/blog/after-60-do-this-every-morning-to-potentially-live-10-years-longer-5-science-backed-habits",
+      "destination": "/blog/4-deadly-morning-mistakes-seniors-make-that-quietly-damage-health-and-shorten-life",
+      "permanent": true
     }
   ]
 }
