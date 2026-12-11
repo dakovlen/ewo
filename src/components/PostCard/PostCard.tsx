@@ -4,9 +4,8 @@ import { urlFor } from "@/sanity/lib/image";
 import { Categories } from "@/components/Categories/Categories";
 import styles from "./PostCard.module.css";
 
-// Використовуємо локальний тип поки typegen не оновиться
-// Після `npx sanity typegen generate` можна замінити на POSTS_QUERYResult[0]
-type PostCardProps = {
+// Структурний тип: підходить і для POSTS_QUERY, і для HOME_QUERY (startHere / latest)
+export type PostCardProps = {
   _id: string;
   title?: string | null;
   slug?: { current?: string | null } | null;
@@ -31,6 +30,8 @@ type PostCardProps = {
       crop?: unknown;
     } | null;
   } | null;
+  /** Рівень заголовка картки. 2 — у списках під H1 (/blog), 3 — у секціях з H2 (головна). */
+  headingLevel?: 2 | 3;
 };
 
 export function PostCard({
@@ -40,7 +41,9 @@ export function PostCard({
   publishedAt,
   categories,
   author,
+  headingLevel = 2,
 }: PostCardProps) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   const postSlug = slug?.current;
   if (!postSlug || !title) return null;
 
@@ -94,11 +97,11 @@ export function PostCard({
         <Categories categories={categories ?? []} />
 
         {/* Title */}
-        <h2 className={styles.title}>
+        <Heading className={styles.title}>
           <Link href={`/blog/${postSlug}`} className={styles.titleLink}>
             {title}
           </Link>
-        </h2>
+        </Heading>
 
         {/* Footer — author + date */}
         <div className={styles.footer}>

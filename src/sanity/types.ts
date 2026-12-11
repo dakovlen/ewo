@@ -68,6 +68,20 @@ export type SiteSettings = {
     _weak?: boolean;
     [internalGroqTypeReferenceTo]?: "page";
   };
+  startHerePosts?: Array<{
+    _ref: string;
+    _type: "reference";
+    _weak?: boolean;
+    _key: string;
+    [internalGroqTypeReferenceTo]?: "post";
+  }>;
+  homeFaqs?: Array<{
+    _ref: string;
+    _type: "reference";
+    _weak?: boolean;
+    _key: string;
+    [internalGroqTypeReferenceTo]?: "faq";
+  }>;
 };
 
 export type RichText = {
@@ -1043,199 +1057,6 @@ export type PAGE_QUERYResult = {
   };
   social?: Social;
 } | null;
-// Variable: HOME_PAGE_QUERY
-// Query: *[_id == "siteSettings"][0]{    homePage->{      ...,      "seo": {        "title": coalesce(seo.title, title, ""),        "description": coalesce(seo.description,  ""),        "image": seo.image,        "noIndex": seo.noIndex == true      },      content[]{        ...,        _type == "faqs" => {          ...,          faqs[]->{            _id,            title,            body,            "text": pt::text(body)          }        }      }    }  }
-export type HOME_PAGE_QUERYResult = {
-  homePage: null;
-} | {
-  homePage: {
-    _id: string;
-    _type: "page";
-    _createdAt: string;
-    _updatedAt: string;
-    _rev: string;
-    title?: string;
-    slug?: Slug;
-    content: Array<{
-      _key: string;
-      _type: "faqs";
-      title?: string;
-      faqs: Array<{
-        _id: string;
-        title: string | null;
-        body: Array<{
-          _key: string;
-        } & HtmlBlock | {
-          _key: string;
-        } & YoutubeEmbed | {
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-          listItem?: "bullet";
-          markDefs?: Array<{
-            href?: string;
-            _type: "link";
-            _key: string;
-          }>;
-          level?: number;
-          _type: "block";
-          _key: string;
-        } | {
-          asset?: {
-            _ref: string;
-            _type: "reference";
-            _weak?: boolean;
-            [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-          };
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt?: string;
-          _type: "image";
-          _key: string;
-        }> | null;
-        text: string;
-      }> | null;
-    } | {
-      _key: string;
-      _type: "features";
-      title?: string;
-      features?: Array<{
-        title?: string;
-        text?: string;
-        _type: "feature";
-        _key: string;
-      }>;
-    } | {
-      _key: string;
-      _type: "hero";
-      title?: string;
-      text?: Array<{
-        _key: string;
-      } & HtmlBlock | {
-        _key: string;
-      } & YoutubeEmbed | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-        listItem?: "bullet";
-        markDefs?: Array<{
-          href?: string;
-          _type: "link";
-          _key: string;
-        }>;
-        level?: number;
-        _type: "block";
-        _key: string;
-      } | {
-        asset?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-        };
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-        _key: string;
-      }>;
-      image?: {
-        asset?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-        };
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-      };
-    } | {
-      _key: string;
-      _type: "richText";
-      content?: Array<{
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
-        listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          email?: string;
-          _type: "emailLink";
-          _key: string;
-        } | {
-          href?: string;
-          _type: "link";
-          _key: string;
-        }>;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }>;
-    } | {
-      _key: string;
-      _type: "splitImage";
-      orientation?: "imageLeft" | "imageRight";
-      title?: string;
-      image?: {
-        asset?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-        };
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-      };
-    }> | null;
-    mainImage?: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
-    seo: {
-      title: string | "";
-      description: string | "";
-      image: {
-        asset?: {
-          _ref: string;
-          _type: "reference";
-          _weak?: boolean;
-          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-        };
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-      } | null;
-      noIndex: boolean | false;
-    };
-    social?: Social;
-  } | null;
-} | null;
 // Variable: REDIRECTS_QUERY
 // Query: *[_type == "redirect" && isEnabled == true] {      source,      destination,      permanent  }
 export type REDIRECTS_QUERYResult = Array<{
@@ -1388,26 +1209,6 @@ export type ALL_CATEGORIES_QUERYResult = Array<{
     noIndex: false;
   };
 }>;
-// Variable: HOMEPAGE_AUTHOR_QUERY
-// Query: *[_type == "author" && defined(slug.current)] | order(_createdAt asc) [0] {    _id,    name,    image,    slug,    "role": coalesce(role, "Author · Content Creator")  }
-export type HOMEPAGE_AUTHOR_QUERYResult = {
-  _id: string;
-  name: string | null;
-  image: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  slug: Slug | null;
-  role: string | "Author \xB7 Content Creator";
-} | null;
 // Variable: AUTHORS_QUERY
 // Query: *[    _type == "author" &&    defined(slug.current) &&    defined(name)  ] | order(_createdAt asc) {    _id,    name,    slug,    role,    image,    shortBio,    expertise,    "postCount": count(*[      _type == "post" &&      references(^._id) &&      defined(slug.current) &&      publishedAt < now()    ])  }
 export type AUTHORS_QUERYResult = Array<{
@@ -1567,6 +1368,149 @@ export type AUTHOR_META_QUERYResult = {
 // Variable: AUTHOR_POSTS_COUNT_QUERY
 // Query: count(*[    _type == "post" &&    references($authorId) &&    defined(slug.current) &&    publishedAt < now()  ])
 export type AUTHOR_POSTS_COUNT_QUERYResult = number;
+// Variable: HOME_QUERY
+// Query: {  "startHere": *[_id == "siteSettings"][0].startHerePosts[]->{      _id,  title,  slug,  mainImage,  publishedAt,  categories[]->{ _id, title, slug },  author->{ name, slug, image }  },  "latest": *[    _type == "post" &&    defined(slug.current) &&    !(_id in coalesce(*[_id == "siteSettings"][0].startHerePosts[]._ref, []))  ] | order(_createdAt desc)[0...3]{      _id,  title,  slug,  mainImage,  publishedAt,  categories[]->{ _id, title, slug },  author->{ name, slug, image }  },  "authors": *[    _type == "author" && defined(slug.current) && defined(name)  ] | order(_createdAt asc){    _id,    name,    slug,    role,    image,    shortBio  },  "faqs": *[_id == "siteSettings"][0].homeFaqs[]->{    _id,    title,    body,    "text": pt::text(body)  }}
+export type HOME_QUERYResult = {
+  startHere: Array<{
+    _id: string;
+    title: string | null;
+    slug: Slug | null;
+    mainImage: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+    publishedAt: string | null;
+    categories: Array<{
+      _id: string;
+      title: string | null;
+      slug: Slug | null;
+    }> | null;
+    author: {
+      name: string | null;
+      slug: Slug | null;
+      image: {
+        asset?: {
+          _ref: string;
+          _type: "reference";
+          _weak?: boolean;
+          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+        };
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+    } | null;
+  }> | null;
+  latest: Array<{
+    _id: string;
+    title: string | null;
+    slug: Slug | null;
+    mainImage: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    } | null;
+    publishedAt: string | null;
+    categories: Array<{
+      _id: string;
+      title: string | null;
+      slug: Slug | null;
+    }> | null;
+    author: {
+      name: string | null;
+      slug: Slug | null;
+      image: {
+        asset?: {
+          _ref: string;
+          _type: "reference";
+          _weak?: boolean;
+          [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+        };
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+    } | null;
+  }>;
+  authors: Array<{
+    _id: string;
+    name: string | null;
+    slug: Slug | null;
+    role: string | null;
+    image: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+    shortBio: string | null;
+  }>;
+  faqs: Array<{
+    _id: string;
+    title: string | null;
+    body: Array<{
+      _key: string;
+    } & HtmlBlock | {
+      _key: string;
+    } & YoutubeEmbed | {
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+      listItem?: "bullet";
+      markDefs?: Array<{
+        href?: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    } | {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+      _key: string;
+    }> | null;
+    text: string;
+  }> | null;
+};
 
 // Query TypeMap
 import "@sanity/client";
@@ -1576,18 +1520,17 @@ declare module "@sanity/client" {
     "*[_type == \"post\" && defined(slug.current)]{ \n  \"slug\": slug.current\n}": POSTS_SLUGS_QUERYResult;
     "*[_type == \"post\" && slug.current == $slug][0]{\n  _id,\n  _updatedAt,\n  slug,\n  title,\n  body,\n  mainImage,\n  publishedAt,\n  \"excerpt\": pt::text(body)[0..159],\n  \"seo\": {\n    \"title\": coalesce(seo.title, title, \"\"),\n    \"description\": coalesce(seo.description, pt::text(body)[0..159], \"\"),\n    \"image\": coalesce(seo.image, mainImage),\n    \"noIndex\": seo.noIndex == true\n  },\n  \"categories\": coalesce(\n    categories[]->{\n      _id,\n      slug,\n      title\n    },\n    []\n  ),\n  author->{\n    name,\n    image,\n    slug,\n    role,\n    socialLinks,\n  },\n  relatedPosts[]{\n    _key,\n    ...@->{_id, title, slug}\n  }\n}": POST_QUERYResult;
     "*[_type == \"page\" && slug.current == $slug][0]{\n  ...,\n    \"seo\": {\n    \"title\": coalesce(seo.title, title, \"\"),\n    \"description\": coalesce(seo.description,  \"\"),\n    \"image\": seo.image,\n    \"noIndex\": seo.noIndex == true\n  },\n  content[]{\n    ...,\n    _type == \"faqs\" => {\n      ...,\n      faqs[]->{\n        _id,\n        title,\n        body,\n        \"text\": pt::text(body)\n      }\n    }\n  }\n}": PAGE_QUERYResult;
-    "*[_id == \"siteSettings\"][0]{\n    homePage->{\n      ...,\n      \"seo\": {\n        \"title\": coalesce(seo.title, title, \"\"),\n        \"description\": coalesce(seo.description,  \"\"),\n        \"image\": seo.image,\n        \"noIndex\": seo.noIndex == true\n      },\n      content[]{\n        ...,\n        _type == \"faqs\" => {\n          ...,\n          faqs[]->{\n            _id,\n            title,\n            body,\n            \"text\": pt::text(body)\n          }\n        }\n      }\n    }\n  }": HOME_PAGE_QUERYResult;
     "\n  *[_type == \"redirect\" && isEnabled == true] {\n      source,\n      destination,\n      permanent\n  }\n": REDIRECTS_QUERYResult;
     "\n  *[_id == $id][0]{\n    title,\n    \"image\": mainImage.asset->{\n      url,\n      metadata {\n        palette\n      }\n    }\n  }    \n": OG_IMAGE_QUERYResult;
     "\n  *[\n    _type in [\"page\", \"post\", \"author\", \"category\"] &&\n    defined(slug.current) &&\n    !(_id in path(\"drafts.**\"))\n  ] {\n    \"href\": select(\n      _type == \"page\" => \"/\" + slug.current,\n      _type == \"post\" && defined(publishedAt)   => \"/blog/\" + slug.current,\n      _type == \"author\" => \"/authors/\" + slug.current,\n      _type == \"category\" => \"/category/\" + slug.current\n    ),\n    _updatedAt\n  }[defined(href)]\n": SITEMAP_QUERYResult;
     "\n  *[_type == \"category\" && slug.current == $slug][0]{\n    _id,\n    title,\n    slug,\n    description,\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description, description, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": CATEGORY_QUERYResult;
     "\n  *[\n    _type == \"post\" &&\n    defined(slug.current) &&\n    !(_id in path(\"drafts.**\")) &&\n    publishedAt < now() &&\n    $slug in categories[]->slug.current\n  ]\n  | order(publishedAt desc, _createdAt desc)[0...100]{\n    _id,\n    title,\n    slug,\n    body,\n    mainImage,\n    publishedAt,\n    \"categories\": coalesce(\n      categories[]->{\n        _id,\n        slug,\n        title\n      },\n      []\n    ),\n    author->{\n      name,\n      image,\n      slug\n    },\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description,  \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": CATEGORY_POSTS_QUERYResult;
     "\n  *[_type == \"category\" && defined(slug.current)] | order(title asc) {\n    _id,\n    title,\n    slug,\n    description,\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description, description, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": ALL_CATEGORIES_QUERYResult;
-    "\n  *[_type == \"author\" && defined(slug.current)] | order(_createdAt asc) [0] {\n    _id,\n    name,\n    image,\n    slug,\n    \"role\": coalesce(role, \"Author \xB7 Content Creator\")\n  }\n": HOMEPAGE_AUTHOR_QUERYResult;
     "\n  *[\n    _type == \"author\" &&\n    defined(slug.current) &&\n    defined(name)\n  ] | order(_createdAt asc) {\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio,\n    expertise,\n    \"postCount\": count(*[\n      _type == \"post\" &&\n      references(^._id) &&\n      defined(slug.current) &&\n      publishedAt < now()\n    ])\n  }\n": AUTHORS_QUERYResult;
     "\n  *[_type == \"author\" && defined(slug.current)] {\n    \"slug\": slug.current\n  }\n": AUTHORS_SLUGS_QUERYResult;
     "\n  *[_type == \"author\" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio,\n    bio,\n    pullquote,\n    expertise,\n    socialLinks,\n    \"seo\": {\n      \"title\": coalesce(seo.title, name, \"\"),\n      \"description\": coalesce(seo.description, shortBio, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    },\n    \"featuredPosts\": featuredPosts[]-> {\n      _id,\n      title,\n      slug,\n      mainImage,\n      publishedAt,\n      \"excerpt\": pt::text(body)[0..160],\n      \"categories\": coalesce(categories[]->{ _id, slug, title }, [])\n    },\n    \"recentPosts\": *[\n      _type == \"post\" &&\n      references(^._id) &&\n      defined(slug.current) &&\n      publishedAt < now()\n    ] | order(publishedAt desc) [0...6] {\n      _id,\n      title,\n      slug,\n      mainImage,\n      publishedAt,\n      \"excerpt\": pt::text(body)[0..160],\n      \"categories\": coalesce(categories[]->{ _id, slug, title }, [])\n    }\n  }\n": AUTHOR_BY_SLUG_QUERYResult;
     "\n  *[_type == \"author\" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    role,\n    shortBio,\n    \"seo\": {\n      \"title\": coalesce(seo.title, name, \"\"),\n      \"description\": coalesce(seo.description, shortBio, \"\")\n    }\n  }\n": AUTHOR_META_QUERYResult;
     "\n  count(*[\n    _type == \"post\" &&\n    references($authorId) &&\n    defined(slug.current) &&\n    publishedAt < now()\n  ])\n": AUTHOR_POSTS_COUNT_QUERYResult;
+    "{\n  \"startHere\": *[_id == \"siteSettings\"][0].startHerePosts[]->{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  categories[]->{ _id, title, slug },\n  author->{ name, slug, image }\n\n  },\n  \"latest\": *[\n    _type == \"post\" &&\n    defined(slug.current) &&\n    !(_id in coalesce(*[_id == \"siteSettings\"][0].startHerePosts[]._ref, []))\n  ] | order(_createdAt desc)[0...3]{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  categories[]->{ _id, title, slug },\n  author->{ name, slug, image }\n\n  },\n  \"authors\": *[\n    _type == \"author\" && defined(slug.current) && defined(name)\n  ] | order(_createdAt asc){\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio\n  },\n  \"faqs\": *[_id == \"siteSettings\"][0].homeFaqs[]->{\n    _id,\n    title,\n    body,\n    \"text\": pt::text(body)\n  }\n}": HOME_QUERYResult;
   }
 }

@@ -9,15 +9,14 @@ type HeroProps = {
   title?: string;
   text?: PortableTextBlock[];
   image?: SanityImageSource;
-  /** Якщо задано — головна кнопка «Start reading» веде сюди (напр. "#start-here"),
-   *  а YouTube стає другорядним посиланням. Використовується лише на головній. */
-  startReadingHref?: string;
+  /** Головна кнопка. Якщо не задано — головною кнопкою є YouTube. */
+  primaryCta?: { href: string; label: string };
 };
 
 const DEFAULT_TITLE = "Real stories and practical advice for life after 60";
 const DEFAULT_TEXT  = "Articles for people over 60 and their families: staying close to grown children, everyday health habits, money and scams, loneliness and faith. Written by two authors who draw on the lives of their own families and friends.";
 
-export function Hero({ title, text, startReadingHref }: HeroProps = {}) {
+export function Hero({ title, text, primaryCta }: HeroProps = {}) {
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
@@ -45,35 +44,23 @@ export function Hero({ title, text, startReadingHref }: HeroProps = {}) {
 
         {/* CTA кнопки */}
         <div className={styles.actions}>
-          {startReadingHref ? (
-            <>
-              <Link href={startReadingHref} className={styles.ctaPrimary}>
-                Start reading
-              </Link>
-
-              <Link
-                href={siteConfig.youtubeLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.ctaSecondary}
-                aria-label="Watch ElderlyWisdom on YouTube — opens in new tab"
-              >
-                Watch on YouTube
-                <span className={styles.ctaArrow} aria-hidden="true">→</span>
-              </Link>
-            </>
-          ) : (
-            <Link
-              href={siteConfig.youtubeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.ctaPrimary}
-              aria-label="Watch ElderlyWisdom on YouTube — opens in new tab"
-            >
-              <span aria-hidden="true">▶</span>
-              Watch on YouTube
+          {primaryCta && (
+            <Link href={primaryCta.href} className={styles.ctaPrimary}>
+              {primaryCta.label}
             </Link>
           )}
+
+          <Link
+            href={siteConfig.youtubeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={primaryCta ? styles.ctaSecondary : styles.ctaPrimary}
+            aria-label="Watch ElderlyWisdom on YouTube — opens in new tab"
+          >
+            {!primaryCta && <span aria-hidden="true">▶</span>}
+            Watch on YouTube
+            {primaryCta && <span className={styles.ctaArrow} aria-hidden="true">→</span>}
+          </Link>
         </div>
 
       </div>
