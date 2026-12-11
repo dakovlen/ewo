@@ -1,0 +1,97 @@
+/* HowWeWrite — фон cream-mid, вузький текстовий контейнер */
+
+.section {
+  background-color: var(--ew-cream-mid);
+  padding-block: 72px;
+  padding-inline: 24px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 96px;
+    padding-inline: 40px;
+  }
+}
+
+.inner {
+  max-width: var(--ew-container-text);
+  margin-inline: auto;
+}
+
+.heading {
+  font-family: var(--ew-font-serif);
+  font-size: var(--ew-heading-md);
+  font-weight: 700;
+  line-height: var(--ew-leading-tight);
+  color: var(--ew-text);
+  margin: 0 0 16px;
+}
+
+.lead {
+  font-family: var(--ew-font-sans);
+  font-size: var(--ew-text-lg);
+  line-height: var(--ew-leading-base);
+  color: var(--ew-text);
+  margin: 0 0 40px;
+}
+
+.list {
+  list-style: none;
+  counter-reset: rule;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+
+.item {
+  counter-increment: rule;
+  position: relative;
+  padding-left: 52px;
+}
+
+.item::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--ew-forest);
+  color: var(--ew-cream);
+  font-family: var(--ew-font-sans);
+  font-weight: 700;
+  font-size: var(--ew-text-sm);
+}
+
+.itemTitle {
+  font-family: var(--ew-font-serif);
+  font-size: var(--ew-heading-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ew-text);
+  margin: 4px 0 8px;
+}
+
+.itemText {
+  font-family: var(--ew-font-sans);
+  font-size: var(--ew-text-base);
+  line-height: var(--ew-leading-base);
+  color: var(--ew-text-mid);
+  margin: 0;
+}
+
+.link {
+  color: var(--ew-forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--ew-forest);
+  outline-offset: 2px;
+}

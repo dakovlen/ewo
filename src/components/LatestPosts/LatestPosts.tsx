@@ -42,10 +42,10 @@ export function LatestPosts({ posts }: Props) {
 
         <header className={styles.header}>
           <h2 id="latest-posts-heading" className={styles.heading}>
-            Latest Articles
+            Latest articles
           </h2>
           <p className={styles.lead}>
-            Thoughtful reads on family, health, wisdom, and life after 60.
+            The most recently added articles.
           </p>
         </header>
 

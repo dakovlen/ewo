@@ -5,11 +5,11 @@ const personSchema: WithContext<Person> = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Solan Voss",
-  url: `${siteConfig.baseUrl}/about`,
-  image: `${siteConfig.baseUrl}/solan-voss.jpg`,
-  jobTitle: "Author & Content Creator",
+  url: `${siteConfig.baseUrl}/authors/solan-voss`,
+  image: `${siteConfig.baseUrl}/solan-voss.jpeg`,
+  jobTitle: "Author",
   description:
-    "Solan Voss is an author and content creator dedicated to uplifting adults 60 and over through books, videos, and articles.",
+    "Solan Voss is a pen name. Solan writes about parents and grown children for ElderlyWisdom.org, drawing on stories from the author's family and friends, and runs the ElderlyWisdom Mind YouTube channel.",
   sameAs: siteConfig.sameAs,
   worksFor: {
     "@type": "Organization",
