@@ -83,11 +83,11 @@ export function SubscribeForm() {
           <div className={styles.text}>
             <p className={styles.overline}>Stay connected</p>
             <h2 id="subscribe-heading" className={styles.heading}>
-              Wisdom delivered to your inbox
+              Get new articles by email
             </h2>
             <p className={styles.description}>
-              New articles, gentle inspiration, and book recommendations
-              from Solan Voss — every week.
+              An occasional email when a new article, video or book comes out.
+              No spam, and you can unsubscribe at any time.
             </p>
           </div>
 

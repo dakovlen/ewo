@@ -1,0 +1,31 @@
+.header {
+  text-align: center;
+  margin-block-end: 48px;
+}
+
+.heading {
+  font-family: var(--ew-font-serif);
+  font-size: var(--ew-heading-md);
+  font-weight: 700;
+  line-height: var(--ew-leading-tight);
+  color: var(--ew-text);
+  margin: 0 0 12px;
+}
+
+.lead {
+  font-family: var(--ew-font-sans);
+  font-size: var(--ew-text-base);
+  line-height: var(--ew-leading-base);
+  color: var(--ew-text-mid);
+  margin: 0 auto;
+  max-width: 560px;
+}
+
+/* Контраст на --ew-forest-deep: cream ≈ 16:1, cream-dark ≈ 10.8:1 */
+.dark .heading {
+  color: var(--ew-cream);
+}
+
+.dark .lead {
+  color: var(--ew-cream-dark);
+}

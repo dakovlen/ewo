@@ -9,12 +9,14 @@ type HeroProps = {
   title?: string;
   text?: PortableTextBlock[];
   image?: SanityImageSource;
+  /** Головна кнопка. Якщо не задано — головною кнопкою є YouTube. */
+  primaryCta?: { href: string; label: string };
 };
 
-const DEFAULT_TITLE = "Stories and wisdom for a life well lived";
-const DEFAULT_TEXT  = "Inspiring articles and weekly content for Americans 65+ who seek meaning, connection, and joy in every chapter of life.";
+const DEFAULT_TITLE = "Real stories and practical advice for life after 60";
+const DEFAULT_TEXT  = "Articles for people over 60 and their families: staying close to grown children, everyday health habits, money and scams, loneliness and faith. Written by two authors who draw on the lives of their own families and friends.";
 
-export function Hero({ title, text }: HeroProps = {}) {
+export function Hero({ title, text, primaryCta }: HeroProps = {}) {
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
@@ -42,36 +44,24 @@ export function Hero({ title, text }: HeroProps = {}) {
 
         {/* CTA кнопки */}
         <div className={styles.actions}>
+          {primaryCta && (
+            <Link href={primaryCta.href} className={styles.ctaPrimary}>
+              {primaryCta.label}
+            </Link>
+          )}
+
           <Link
             href={siteConfig.youtubeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.ctaPrimary}
+            className={primaryCta ? styles.ctaSecondary : styles.ctaPrimary}
             aria-label="Watch ElderlyWisdom on YouTube — opens in new tab"
           >
-            <span aria-hidden="true">▶</span>
+            {!primaryCta && <span aria-hidden="true">▶</span>}
             Watch on YouTube
+            {primaryCta && <span className={styles.ctaArrow} aria-hidden="true">→</span>}
           </Link>
-
-          {/* <Link href="/blog" className={styles.ctaSecondary}>
-            Browse articles
-            <span className={styles.ctaArrow} aria-hidden="true">→</span>
-          </Link> */}
         </div>
-
-        {/* Статистика */}
-        {/* <div className={styles.stats} aria-label="Site statistics">
-          {[
-            { number: "60+",  label: "Articles" },
-            { number: "5",    label: "Books"    },
-            { number: "12K+", label: "Readers"  },
-          ].map(({ number, label }) => (
-            <div key={label} className={styles.stat}>
-              <span className={styles.statNumber}>{number}</span>
-              <span className={styles.statLabel}>{label}</span>
-            </div>
-          ))}
-        </div> */}
 
       </div>
     </section>

@@ -108,30 +108,6 @@ export const PAGE_QUERY =
   }
 }`);
 
-export const HOME_PAGE_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
-    homePage->{
-      ...,
-      "seo": {
-        "title": coalesce(seo.title, title, ""),
-        "description": coalesce(seo.description,  ""),
-        "image": seo.image,
-        "noIndex": seo.noIndex == true
-      },
-      content[]{
-        ...,
-        _type == "faqs" => {
-          ...,
-          faqs[]->{
-            _id,
-            title,
-            body,
-            "text": pt::text(body)
-          }
-        }
-      }
-    }
-  }`);
-
 export const REDIRECTS_QUERY = defineQuery(`
   *[_type == "redirect" && isEnabled == true] {
       source,
@@ -167,27 +143,6 @@ export const SITEMAP_QUERY = defineQuery(`
     _updatedAt
   }[defined(href)]
 `);
-
-export const LATEST_POSTS_QUERY = `
-  *[_type == "post"] | order(_createdAt desc)[0...3] {
-    _id,
-    title,
-    slug,
-    excerpt,
-    mainImage,
-    _createdAt,
-    categories[]->{
-      _id,
-      title,
-      slug
-    },
-    author->{ 
-      name, 
-      slug, 
-      image 
-    }
-  }
-`;
 
 // Категорія з описом + SEO
 export const CATEGORY_QUERY = defineQuery(`
@@ -255,16 +210,6 @@ export const ALL_CATEGORIES_QUERY = defineQuery(`
       "image": seo.image,
       "noIndex": seo.noIndex == true
     }
-  }
-`);
-
-export const HOMEPAGE_AUTHOR_QUERY = defineQuery(`
-  *[_type == "author" && defined(slug.current)] | order(_createdAt asc) [0] {
-    _id,
-    name,
-    image,
-    slug,
-    "role": coalesce(role, "Author · Content Creator")
   }
 `);
 
@@ -386,3 +331,45 @@ export const getAuthorPostsQuery = (offset = 0, limit = 12) =>
       "categories": coalesce(categories[]->{ _id, slug, title }, [])
     }
   `);
+
+// ─── Головна ──────────────────────────────────────────────────────────────────
+// Один запит на всю головну: Start here (з siteSettings), останні статті
+// (без тих, що вже в Start here), автори та FAQ.
+const HOME_POST_CARD_FIELDS = `
+  _id,
+  title,
+  slug,
+  mainImage,
+  publishedAt,
+  categories[]->{ _id, title, slug },
+  author->{ name, slug, image }
+`;
+
+export const HOME_QUERY = defineQuery(`{
+  "startHere": *[_id == "siteSettings"][0].startHerePosts[]->{
+    ${HOME_POST_CARD_FIELDS}
+  },
+  "latest": *[
+    _type == "post" &&
+    defined(slug.current) &&
+    !(_id in coalesce(*[_id == "siteSettings"][0].startHerePosts[]._ref, []))
+  ] | order(_createdAt desc)[0...3]{
+    ${HOME_POST_CARD_FIELDS}
+  },
+  "authors": *[
+    _type == "author" && defined(slug.current) && defined(name)
+  ] | order(_createdAt asc){
+    _id,
+    name,
+    slug,
+    role,
+    image,
+    shortBio
+  },
+  "faqs": *[_id == "siteSettings"][0].homeFaqs[]->{
+    _id,
+    title,
+    body,
+    "text": pt::text(body)
+  }
+}`);

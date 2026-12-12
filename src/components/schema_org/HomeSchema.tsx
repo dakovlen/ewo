@@ -1,5 +1,3 @@
-"use client";
-
 import { WithContext, Organization, WebSite } from "schema-dts";
 import { siteConfig } from "@/lib/siteConfig";
 

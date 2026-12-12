@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { siteConfig } from "@/lib/siteConfig";
 import type { LatestVideo } from "@/lib/getLatestVideo";
 import { VideoThumbnail } from "./VideoThumbnail";
@@ -31,13 +30,12 @@ export function YouTubeBanner({ video }: Props) {
           </div>
 
           <h2 className={styles.title}>
-            New videos every week — free, warm, and made for you
+            Prefer to listen? The same stories are on YouTube
           </h2>
 
           <p className={styles.text}>
-            Real stories, gentle advice, and practical wisdom for life
-            after 60. Subscribe and never miss a new episode from the
-            ElderlyWisdom Mind channel.
+            Many articles on this site began as videos on the ElderlyWisdom
+            Mind channel. Here is the latest one.
           </p>
 
           <div className={styles.actions}>

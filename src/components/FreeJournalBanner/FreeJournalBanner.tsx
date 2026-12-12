@@ -100,7 +100,7 @@ export function FreeJournalBanner() {
           <div className={styles.formWrap}>
             {status === "success" ? (
               <div className={styles.successBox} role="status">
-                <p className={styles.successTitle}>You're all set! 🎉</p>
+                <p className={styles.successTitle}>You're all set</p>
                 <p className={styles.successText}>
                   Check your inbox — the journal is on its way.
                 </p>
