@@ -5,8 +5,8 @@ import { siteConfig } from "@/lib/siteConfig";
 export function AnnouncementBar() {
   return (
     <div className={styles.bar}>
-      <span className={styles.hideOnMobile}>📚 New series: </span>
-      <em className={styles.title}>The Parent's Blueprint</em>
+      <span className={styles.hideOnMobile}>New series: </span>
+      <em className={styles.title}>The Parent&rsquo;s Blueprint</em>
       <span className={styles.hideOnMobile}>
         {" "}— 7 videos on staying close to your adult children.
       </span>

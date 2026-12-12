@@ -10,9 +10,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Script from "next/script";
 import { toast } from "sonner";
-import { getRecaptchaToken } from "@/lib/getRecaptchaToken";
+import { getRecaptchaToken, loadRecaptcha } from "@/lib/getRecaptchaToken";
 import styles from "./SubscribeForm.module.css";
 
 function validateEmail(email: string) {
@@ -63,19 +62,14 @@ export function SubscribeForm() {
       setStatus("success");
       setEmail("");
       toast.success("Thank you for subscribing!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       setStatus("error");
-      toast.error(error.message || "Something went wrong.");
+      toast.error(error instanceof Error ? error.message : "Something went wrong.");
     }
   };
 
   return (
     <>
-      <Script
-        src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`}
-        strategy="afterInteractive"
-      />
-
       <section className={styles.section} aria-labelledby="subscribe-heading">
         <div className={styles.inner}>
 
@@ -102,6 +96,7 @@ export function SubscribeForm() {
                 className={`${styles.input} ${inputError ? styles.inputError : ""}`}
                 type="email"
                 name="email"
+                onFocus={() => { loadRecaptcha().catch(() => {}); }}
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
