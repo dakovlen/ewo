@@ -48,12 +48,19 @@
 
 .overlineText {
   font-family: var(--ew-font-sans);
-  font-size: clamp(13px, 5vw, 18px);
+  /* було clamp(13px, 5vw, 18px) + 0.2em — на 390px рядок виходив за екран (горизонтальний скрол) */
+  font-size: clamp(12px, 3.2vw, 18px);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ew-text-mid);
   white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .overlineText {
+    letter-spacing: 0.2em;
+  }
 }
 
 

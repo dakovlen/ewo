@@ -3,7 +3,7 @@ export const siteConfig = {
   name: "Elderly Wisdom",
   shortName: "ElderlyWisdom",
   logo: "https://elderlywisdom.org/logo.svg",
-  description: "ElderlyWisdom.org offers weekly articles, YouTube videos, and books created for adults 60 and over. Discover practical advice on family relationships, health, and purpose, plus a free 7-day family journal. Warm, uplifting wisdom for a joyful life after 60 — from author Solan Voss.",
+  description: "Real stories and practical advice for people over 60 and their families: grown children, health habits, money, scams and loneliness. Written by Solan Voss and Margaret Ellis.",
   twitterHandle: "@SolanVoss",
   locale: "en_US",
   creator: "Solan Voss",

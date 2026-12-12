@@ -2,13 +2,13 @@ import { siteConfig } from "@/lib/siteConfig";
 import type { Metadata } from "next";
 
 export const homeMetadata: Metadata = {
-  title: `${siteConfig.name} — Wisdom for Life After 60`,
+  title: { absolute: "Elderly Wisdom: Real Stories and Advice for Life After 60" },
   description: siteConfig.description,
   alternates: {
     canonical: siteConfig.baseUrl,
   },
   openGraph: {
-    title: `${siteConfig.name} — Wisdom for Life After 60`,
+    title: "Elderly Wisdom: Real Stories and Advice for Life After 60",
     description: siteConfig.description,
     url: siteConfig.baseUrl,
     siteName: siteConfig.name,
@@ -25,7 +25,7 @@ export const homeMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Wisdom for Life After 60`,
+    title: "Elderly Wisdom: Real Stories and Advice for Life After 60",
     description: siteConfig.description,
     site: siteConfig.twitterHandle,
     images: [`${siteConfig.baseUrl}/og-image.jpg`],
