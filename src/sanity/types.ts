@@ -62,12 +62,6 @@ export type SiteSettings = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  homePage?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "page";
-  };
   startHerePosts?: Array<{
     _ref: string;
     _type: "reference";
@@ -82,6 +76,12 @@ export type SiteSettings = {
     _key: string;
     [internalGroqTypeReferenceTo]?: "faq";
   }>;
+  homePage?: {
+    _ref: string;
+    _type: "reference";
+    _weak?: boolean;
+    [internalGroqTypeReferenceTo]?: "page";
+  };
 };
 
 export type RichText = {
