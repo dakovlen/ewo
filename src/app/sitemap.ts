@@ -22,44 +22,36 @@ function getChangeFrequency(href: string): SitemapEntry["changeFrequency"] {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
   const staticRoutes: SitemapEntry[] = [
     {
       url: `${siteConfig.baseUrl}/`,
       changeFrequency: "daily",
       priority: 1.0,
-      lastModified: now,
     },
     {
       url: `${siteConfig.baseUrl}/free-7-day-family-journal`,
       changeFrequency: "monthly",
       priority: 0.8,
-      lastModified: now,
     },
     {
       url: `${siteConfig.baseUrl}/blog`,
       changeFrequency: "daily",
       priority: 0.8,
-      lastModified: now,
     },
     {
       url: `${siteConfig.baseUrl}/authors`,
       changeFrequency: "monthly",
       priority: 0.7,
-      lastModified: now,
     },
     {
       url: `${siteConfig.baseUrl}/category`,
       changeFrequency: "weekly",
       priority: 0.6,
-      lastModified: now,
     },
     {
       url: `${siteConfig.baseUrl}/contact`,
       changeFrequency: "monthly",
       priority: 0.5,
-      lastModified: now,
     },
   ];
 

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SanityImage } from "@/components/SanityImage/SanityImage";
 import Link from "next/link";
 import { urlFor } from "@/sanity/lib/image";
 import { Categories } from "@/components/Categories/Categories";
@@ -79,7 +79,7 @@ export function PostCard({
       {imageUrl && (
         <Link href={`/blog/${postSlug}`} className={styles.imageLink} tabIndex={-1} aria-hidden="true">
           <div className={styles.imageWrap}>
-            <Image
+            <SanityImage
               src={imageUrl}
               alt={mainImage?.alt ?? title}
               width={800}
@@ -108,9 +108,9 @@ export function PostCard({
           {author && (
             <div className={styles.author}>
               {authorImageUrl && (
-                <Image
+                <SanityImage
                   src={authorImageUrl}
-                  alt={author.name ?? ""}
+                  alt=""
                   width={36}
                   height={36}
                   className={styles.authorPhoto}

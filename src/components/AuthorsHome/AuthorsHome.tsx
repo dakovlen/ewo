@@ -4,7 +4,7 @@
 // текст біо — поле shortBio автора в Sanity.
 
 import Link from "next/link";
-import Image from "next/image";
+import { SanityImage } from "@/components/SanityImage/SanityImage";
 import { urlFor } from "@/sanity/lib/image";
 import type { HOME_QUERYResult } from "@/sanity/types";
 import { SectionHeader } from "@/components/SectionHeader/SectionHeader";
@@ -37,7 +37,7 @@ export function AuthorsHome({ authors }: AuthorsHomeProps) {
               <li key={author._id} className={styles.card}>
                 {author.image?.asset && (
                   <div className={styles.photo}>
-                    <Image
+                    <SanityImage
                       src={urlFor(author.image).width(240).height(240).quality(85).auto("format").url()}
                       alt=""
                       width={120}

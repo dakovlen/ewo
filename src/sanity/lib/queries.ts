@@ -132,7 +132,8 @@ export const SITEMAP_QUERY = defineQuery(`
   *[
     _type in ["page", "post", "author", "category"] &&
     defined(slug.current) &&
-    !(_id in path("drafts.**"))
+    !(_id in path("drafts.**")) &&
+    seo.noIndex != true
   ] {
     "href": select(
       _type == "page" => "/" + slug.current,
