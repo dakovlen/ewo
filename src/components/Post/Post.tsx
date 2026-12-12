@@ -13,6 +13,7 @@ import { extractHeadings, generateId } from "@/utils/extractHeadings";
 import { siteConfig } from "@/lib/siteConfig";
 import { POST_QUERYResult } from "@/sanity/types";
 import styles from "./Post.module.css";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 // ── Heading з anchor id ────────────────────────────────────────────────────────
 type HeadingLevel = 2 | 3 | 4;
@@ -115,7 +116,7 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
       {/* JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
       <VideoSchema
         body={body}

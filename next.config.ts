@@ -20,6 +20,23 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Базові заголовки безпеки для всіх сторінок.
+        // CSP свідомо не задаємо тут: потребує окремого налаштування
+        // для GA, reCAPTCHA, YouTube і Sanity Studio.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // SAMEORIGIN, а не DENY: Sanity Presentation вбудовує сайт в iframe /studio
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=(), browsing-topics=()",
+          },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        ],
+      },
+      {
         // Тільки те чого Vercel не робить сам — кастомні статичні файли
         source: "/fonts/:path*",
         headers: [

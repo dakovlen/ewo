@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/siteConfig";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 type Author = {
   name?: string | null;
@@ -48,7 +49,7 @@ export function AuthorStructuredData({ author, authorUrl }: Props) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
     />
   );
 }

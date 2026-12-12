@@ -2,6 +2,7 @@ import { PortableText } from "next-sanity";
 import type { PortableTextBlock } from "@portabletext/types";
 import { FAQPage, WithContext } from "schema-dts";
 import styles from "./FAQs.module.css";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 type FAQItem = {
   _id: string;
@@ -65,7 +66,7 @@ export function FAQs({ _key, title, faqs }: FAQsProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(faqSchema),
         }}
       />
 

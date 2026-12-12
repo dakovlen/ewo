@@ -4,6 +4,7 @@ import { JournalTopics } from "@/components/blocks/JournalPage/Topics/Topics";
 import { JournalHowItWorks } from "@/components/blocks/JournalPage/HowItWorks/HowItWorks";
 import { JournalTestimonial } from "@/components/blocks/JournalPage/Testimonial/Testimonial";
 import { FreeJournalBanner } from "@/components/FreeJournalBanner/FreeJournalBanner";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -100,7 +101,7 @@ export default function FreeJournalPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <main id="main-content">

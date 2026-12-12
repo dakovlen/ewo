@@ -1,5 +1,6 @@
 // без 'use client' — це серверний компонент
 import React from "react";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 type PTBlock = {
   _type?: string;
@@ -109,7 +110,7 @@ export function VideoSchema(props: {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(items.length === 1 ? items[0] : items),
+        __html: serializeJsonLd(items.length === 1 ? items[0] : items),
       }}
     />
   );

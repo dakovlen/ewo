@@ -1,5 +1,6 @@
 import { WithContext, Organization, WebSite } from "schema-dts";
 import { siteConfig } from "@/lib/siteConfig";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 const organizationSchema: WithContext<Organization> = {
   "@context": "https://schema.org",
@@ -25,14 +26,14 @@ export const HomeSchema = () => {
         key="organization-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema),
+          __html: serializeJsonLd(organizationSchema),
         }}
       />
       <script
         key="website-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteSchema),
+          __html: serializeJsonLd(websiteSchema),
         }}
       />
     </>
