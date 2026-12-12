@@ -4,7 +4,6 @@ import { AUTHORS_QUERY } from "@/sanity/lib/queries";
 import { AuthorsList } from "@/components/AuthorsPage/AuthorsList/AuthorsList";
 import { Hero } from "@/components/blocks/Hero/Hero";
 import { siteConfig } from "@/lib/siteConfig";
-import { FreeJournalBanner } from "@/components/FreeJournalBanner/FreeJournalBanner";
 
 export const metadata: Metadata = {
   title: `Meet Our Authors | ${siteConfig.shortName}`,
@@ -28,7 +27,7 @@ export default async function AuthorsPage() {
     <>
       <Hero
         title="Meet Our Authors"
-        text={undefined}
+        text="Two authors write for ElderlyWisdom, both under pen names. Read who they are, what they write about and where their stories come from."
       />
       <AuthorsList authors={authors ?? []} />
     </>

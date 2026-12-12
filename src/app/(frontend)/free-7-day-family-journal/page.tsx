@@ -3,7 +3,6 @@ import { JournalHero } from "@/components/blocks/JournalPage/Hero/Hero";
 import { JournalTopics } from "@/components/blocks/JournalPage/Topics/Topics";
 import { JournalHowItWorks } from "@/components/blocks/JournalPage/HowItWorks/HowItWorks";
 import { JournalTestimonial } from "@/components/blocks/JournalPage/Testimonial/Testimonial";
-import { FreeJournalBanner } from "@/components/FreeJournalBanner/FreeJournalBanner";
 import { serializeJsonLd } from "@/lib/jsonLd";
 
 // ─── Constants ────────────────────────────────────────────────────────────────

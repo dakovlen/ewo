@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
       site: siteConfig.twitterHandle,
       images: [ogImageUrl],
     },
-    ...(page.seo.noIndex && { robots: "noindex" }),
+    ...(page.seo.noIndex ? { robots: "noindex" } : {}),
   };
 }
 

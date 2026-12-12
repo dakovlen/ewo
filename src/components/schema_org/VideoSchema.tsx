@@ -97,8 +97,8 @@ export function VideoSchema(props: {
   // невелика дедуплікація по @id (watchUrl)
   const seen = new Set<string>();
   const items = raw.filter((obj) => {
-    const id = (obj as any)["@id"];
-    if (!id) return true;
+    const id = obj["@id"];
+    if (typeof id !== "string") return true;
     if (seen.has(id)) return false;
     seen.add(id);
     return true;

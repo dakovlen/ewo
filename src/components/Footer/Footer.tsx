@@ -3,26 +3,13 @@ import Image from "next/image";
 import { menuItems }   from "@/lib/data/menu";
 import { siteConfig }  from "@/lib/siteConfig";
 import { socialLinks } from "@/lib/socialLinks";
-import { sanityFetch } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { ALL_CATEGORIES_QUERY } from "@/sanity/lib/queries";
-import { SubscribeForm } from "./SubscribeForm/SubscribeForm";
 import styles from "./Footer.module.css";
 import { FreeJournalBannerGuard } from "../FreeJournalBanner/FreeJournalBannerGuard";
 
-type FooterCategory = {
-  _id: string;
-  title: string | null;
-  slug: {
-    current: string | null;
-  } | null;
-};
-
 export async function Footer() {
-  const categories = await sanityFetch({
-    query: ALL_CATEGORIES_QUERY,
-    revalidate: 3600,
-    tags: ["category"],
-  });
+  const { data: categories } = await sanityFetch({ query: ALL_CATEGORIES_QUERY });
 
   const year = new Date().getFullYear();
 
@@ -85,7 +72,7 @@ export async function Footer() {
               <div className={styles.column}>
                 <p className={styles.columnTitle}>Topics</p>
                 <ul className={styles.columnList} role="list">
-                  {(categories as FooterCategory[]).map((cat) => {
+                  {categories.map((cat) => {
         
                     if (!cat.slug?.current || !cat.title) return null;
 

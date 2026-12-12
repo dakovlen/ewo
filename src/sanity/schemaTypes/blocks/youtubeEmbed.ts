@@ -1,24 +1,21 @@
-import { defineType } from 'sanity';
+import { defineField, defineType } from 'sanity';
+
+const YOUTUBE_URL_RE = /(youtube\.com\/watch\?v=|youtube\.com\/shorts\/|youtu\.be\/)/;
 
 export const youtubeEmbed = defineType({
   name: 'youtubeEmbed',
   title: 'YouTube Video',
   type: 'object',
   fields: [
-    {
+    defineField({
       name: 'url',
       title: 'YouTube Video URL',
       type: 'url',
       validation: (Rule) =>
-        Rule.uri({
-          scheme: ['https'],
-          allowRelative: false,
-        }).regex(/(youtube\.com\/watch\?v=|youtu\.be\/)/, {
-          name: 'YouTube URL',
-          invert: false,
-          message: 'Must be a valid YouTube video URL',
-        }),
-    },
+        Rule.uri({ scheme: ['https'], allowRelative: false }).custom((value) =>
+          !value || YOUTUBE_URL_RE.test(value) ? true : 'Must be a valid YouTube video URL',
+        ),
+    }),
   ],
   preview: {
     select: {

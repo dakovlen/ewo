@@ -1,40 +1,46 @@
 import { defineQuery } from "next-sanity";
 
-export const getPostsQuery = (offset = 0, limit = 12) =>
-  defineQuery(`*[
-    _type == "post" &&
-    defined(slug.current) &&
-    !(_id in path("drafts.**")) &&
-    publishedAt < now()
-  ]
+// Спільні поля картки статті (PostCard) — без body, щоб списки були легкими
+const POST_CARD_FIELDS = `
+  _id,
+  title,
+  slug,
+  mainImage,
+  publishedAt,
+  "categories": coalesce(categories[]->{ _id, slug, title }, []),
+  author->{ name, image, slug }
+`;
+
+const PUBLISHED_POST_FILTER = `
+  _type == "post" &&
+  defined(slug.current) &&
+  !(_id in path("drafts.**")) &&
+  publishedAt < now()
+`;
+
+// Сторінка /blog: $start / $end — межі зрізу (пагінація)
+export const POSTS_PAGE_QUERY = defineQuery(`
+  *[${PUBLISHED_POST_FILTER}]
   | order(publishedAt desc, _createdAt desc)
-  [${offset}...${offset + limit}]{
+  [$start...$end]{
+    ${POST_CARD_FIELDS}
+  }
+`);
+
+// RSS: 20 останніх статей
+export const FEED_QUERY = defineQuery(`
+  *[${PUBLISHED_POST_FILTER}]
+  | order(publishedAt desc, _createdAt desc)
+  [0...20]{
     _id,
     title,
     slug,
-    body,
-    mainImage,
     publishedAt,
-    "categories": coalesce(
-      categories[]->{
-        _id,
-        slug,
-        title
-      },
-      []
-    ),
-    author->{
-      name,
-      image,
-      slug
-    },
-    "seo": {
-      "title": coalesce(seo.title, title, ""),
-      "description": coalesce(seo.description,  ""),
-      "image": seo.image,
-      "noIndex": seo.noIndex == true
-    }
-  }`);
+    "description": coalesce(seo.description, pt::text(body), ""),
+    "author": author->name,
+    "categories": categories[]->title
+  }
+`);
 
 export const POSTS_TOTAL_COUNT_QUERY = defineQuery(`count(*[
   _type == "post" &&
@@ -119,13 +125,9 @@ export const REDIRECTS_QUERY = defineQuery(`
 export const OG_IMAGE_QUERY = defineQuery(`
   *[_id == $id][0]{
     title,
-    "image": mainImage.asset->{
-      url,
-      metadata {
-        palette
-      }
-    }
-  }    
+    "image": mainImage,
+    "palette": mainImage.asset->metadata.palette
+  }
 `);
 
 export const SITEMAP_QUERY = defineQuery(`
@@ -163,39 +165,9 @@ export const CATEGORY_QUERY = defineQuery(`
 
 // Всі пости в категорії (до 100)
 export const CATEGORY_POSTS_QUERY = defineQuery(`
-  *[
-    _type == "post" &&
-    defined(slug.current) &&
-    !(_id in path("drafts.**")) &&
-    publishedAt < now() &&
-    $slug in categories[]->slug.current
-  ]
+  *[${PUBLISHED_POST_FILTER} && $slug in categories[]->slug.current]
   | order(publishedAt desc, _createdAt desc)[0...100]{
-    _id,
-    title,
-    slug,
-    body,
-    mainImage,
-    publishedAt,
-    "categories": coalesce(
-      categories[]->{
-        _id,
-        slug,
-        title
-      },
-      []
-    ),
-    author->{
-      name,
-      image,
-      slug
-    },
-    "seo": {
-      "title": coalesce(seo.title, title, ""),
-      "description": coalesce(seo.description,  ""),
-      "image": seo.image,
-      "noIndex": seo.noIndex == true
-    }
+    ${POST_CARD_FIELDS}
   }
 `);
 
@@ -336,26 +308,16 @@ export const getAuthorPostsQuery = (offset = 0, limit = 12) =>
 // ─── Головна ──────────────────────────────────────────────────────────────────
 // Один запит на всю головну: Start here (з siteSettings), останні статті
 // (без тих, що вже в Start here), автори та FAQ.
-const HOME_POST_CARD_FIELDS = `
-  _id,
-  title,
-  slug,
-  mainImage,
-  publishedAt,
-  categories[]->{ _id, title, slug },
-  author->{ name, slug, image }
-`;
-
 export const HOME_QUERY = defineQuery(`{
   "startHere": *[_id == "siteSettings"][0].startHerePosts[]->{
-    ${HOME_POST_CARD_FIELDS}
+    ${POST_CARD_FIELDS}
   },
   "latest": *[
     _type == "post" &&
     defined(slug.current) &&
     !(_id in coalesce(*[_id == "siteSettings"][0].startHerePosts[]._ref, []))
   ] | order(_createdAt desc)[0...3]{
-    ${HOME_POST_CARD_FIELDS}
+    ${POST_CARD_FIELDS}
   },
   "authors": *[
     _type == "author" && defined(slug.current) && defined(name)

@@ -1,26 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
 import { AuthorPostCard } from "@/components/AuthorsPage/AuthorPostCard/AuthorPostCard";
+import type { AuthorPost } from "@/components/AuthorsPage/AuthorPostCard/AuthorPostCard";
 import { Pagination } from "@/components/Pagination/Pagination";
 import styles from "./AuthorArticlesPage.module.css";
 
-type Post = {
-  _id: string;
-  title?: string | null;
-  slug?: { current?: string | null } | null;
-  mainImage?: {
-    asset?: { _ref: string; _type: string } | null;
-    alt?: string | null;
-  } | null;
-  publishedAt?: string | null;
-  excerpt?: string | null;
-  categories?: Array<{
-    _id: string;
-    slug?: { current?: string | null } | null;
-    title?: string | null;
-  }> | null;
-};
+type Post = AuthorPost;
 
 type Author = {
   _id: string;

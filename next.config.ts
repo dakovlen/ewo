@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "img.youtube.com",
       },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+      },
     ],
     formats: ["image/webp"],          // тільки WebP — стабільно і швидко
     deviceSizes: [640, 750, 828, 1080, 1170, 1440, 1920],  // додав 1920 для безпеки
@@ -48,12 +52,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+
 };
 
 export default nextConfig;

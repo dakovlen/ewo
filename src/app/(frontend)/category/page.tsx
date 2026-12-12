@@ -1,7 +1,8 @@
-import { sanityFetch } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { ALL_CATEGORIES_QUERY } from "@/sanity/lib/queries";
 import { Hero } from "@/components/blocks/Hero/Hero";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { DefaultIcon } from "@/components/icons/categories/DefaultIcon";
@@ -26,42 +27,21 @@ const categoryIcons: Record<string, React.FC<React.SVGProps<SVGSVGElement>>> = {
 };
 
 export default async function Page() {
-  const categories = await sanityFetch({
-    query: ALL_CATEGORIES_QUERY,
-    revalidate: 3600,
-    tags: ["category"],
-  });
+  const { data: categories } = await sanityFetch({ query: ALL_CATEGORIES_QUERY });
 
-  if (!categories || categories.length === 0) return null;
+  if (!categories.length) notFound();
 
   return (
     <>
       <Hero
-        _key="hero-categories"
-        _type="hero"
         title="Categories"
-        text={[
-          {
-            _type: "block",
-            style: "normal",
-            markDefs: [],
-            _key: "block1",
-            children: [
-              {
-                _type: "span",
-                text:
-                  "Browse all categories on Elderly Wisdom. Select a topic to discover inspiring stories, helpful advice, and thoughtful reflections tailored for seniors.",
-                _key: "span1",
-              },
-            ],
-          },
-        ]}
-        image={undefined}
+        text="Browse all categories on Elderly Wisdom. Select a topic to discover inspiring stories, helpful advice, and thoughtful reflections tailored for seniors."
       />
 
-      <main className="container mx-auto px-5 py-8 md:p-10 flex-1">
+      <div className="container mx-auto px-5 py-8 md:p-10 flex-1">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {categories.map((cat: any) => {
+          {categories.map((cat) => {
+            if (!cat.slug?.current || !cat.title) return null;
             const Icon = categoryIcons[normalizeTitle(cat.title)] || DefaultIcon;
 
             return (
@@ -84,7 +64,7 @@ export default async function Page() {
             );
           })}
         </div>
-      </main>
+      </div>
     </>
   );
 }

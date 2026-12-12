@@ -45,7 +45,7 @@ export function PageBuilder({
   }
 
   return (
-    <main
+    <div
       data-sanity={createDataAttribute({
         ...createDataAttributeConfig,
         id: documentId,
@@ -99,12 +99,14 @@ export function PageBuilder({
                 <RichText {...block} />
               </DragHandle>
             );
-          default:
-            return (
-              <div key={block._key}>Block not found: {block._type}</div>
-            );
+          default: {
+            // Невідомий тип блоку: нічого не показуємо відвідувачам
+            const unknown = block as { _key: string; _type: string };
+            console.warn(`PageBuilder: unknown block type "${unknown._type}"`);
+            return null;
+          }
         }
       })}
-    </main>
+    </div>
   );
 }

@@ -38,9 +38,9 @@ export async function GET(request: Request) {
   }
 
   const vibrantBackground =
-    data?.image?.asset?.metadata?.palette?.vibrant?.background ?? "#3B82F6";
+    data.palette?.vibrant?.background ?? "#3B82F6";
   const darkVibrantBackground =
-    data?.image?.asset?.metadata?.palette?.darkVibrant?.background ?? "#3B82F6";
+    data.palette?.darkVibrant?.background ?? "#3B82F6";
 
   const text = data.title || "";
 
@@ -62,7 +62,7 @@ export async function GET(request: Request) {
           </div>
 
           {/* Image container */}
-          {data.image && (
+          {data.image?.asset && (
             <div tw="flex w-[500px] h-[630px] overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

@@ -37,9 +37,8 @@ export function NavCloser() {
     // Встановлюємо data атрибут на nav — CSS в Header.module.css його бачить
     const nav = btn.closest("nav");
     if (nav) {
-      next
-        ? nav.setAttribute("data-menu-open", "true")
-        : nav.removeAttribute("data-menu-open");
+      if (next) nav.setAttribute("data-menu-open", "true");
+      else nav.removeAttribute("data-menu-open");
     }
   };
 

@@ -11,40 +11,8 @@ export default function ContactPage() {
   return (
     <>
       <Hero
-        _key="hero-contact"
-        _type="hero"
         title="Contact ElderlyWisdom: Let’s Stay Connected"
-        text={[
-          {
-            _type: "block",
-            style: "normal",
-            markDefs: [],
-            _key: "block-contact-1",
-            children: [
-              {
-                _type: "span",
-                _key: "span-contact-1",
-                text:
-                  "We'd love to hear from you. Whether you're a senior looking for guidance, a family member seeking resources, or a reader with suggestions – our inbox is always open. Reach out and become a part of the ElderlyWisdom community.",
-              },
-            ],
-          },
-          {
-            _type: "block",
-            style: "normal",
-            markDefs: [],
-            _key: "block-contact-2",
-            children: [
-              {
-                _type: "span",
-                _key: "span-contact-2",
-                text:
-                  "For media inquiries, collaboration ideas, or questions about our content, feel free to email us directly or connect via our YouTube channel.",
-              },
-            ],
-          },
-        ]}
-        image={undefined}
+        text="We’d love to hear from you. Whether you’re a reader with a question, a family member looking for resources, or someone with a correction or a story to share, write to us. For media inquiries or collaboration ideas, email us directly or reach us through our YouTube channel."
       />
 
       <section className="container mx-auto px-4 py-20 text-center flex justify-center">

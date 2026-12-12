@@ -738,6 +738,59 @@ export type SanityAssetSourceData = {
 export type AllSanitySchemaTypes = Resource | HtmlBlock | YoutubeEmbed | Redirect | SiteSettings | RichText | SplitImage | Hero | Features | Faqs | Faq | PageBuilder | Page | Post | Social | Author | Seo | Category | BlockContent | SanityAssistInstructionTask | SanityAssistTaskStatus | SanityAssistSchemaTypeAnnotations | SanityAssistOutputType | SanityAssistOutputField | SanityAssistInstructionContext | AssistInstructionContext | SanityAssistInstructionUserInput | SanityAssistInstructionPrompt | SanityAssistInstructionFieldRef | SanityAssistInstruction | SanityAssistSchemaTypeField | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageHotspot | SanityImageCrop | SanityFileAsset | SanityImageAsset | SanityImageMetadata | Geopoint | Slug | SanityAssetSourceData;
 export declare const internalGroqTypeReferenceTo: unique symbol;
 // Source: ./src/sanity/lib/queries.ts
+// Variable: POSTS_PAGE_QUERY
+// Query: *[  _type == "post" &&  defined(slug.current) &&  !(_id in path("drafts.**")) &&  publishedAt < now()]  | order(publishedAt desc, _createdAt desc)  [$start...$end]{      _id,  title,  slug,  mainImage,  publishedAt,  "categories": coalesce(categories[]->{ _id, slug, title }, []),  author->{ name, image, slug }  }
+export type POSTS_PAGE_QUERYResult = Array<{
+  _id: string;
+  title: string | null;
+  slug: Slug | null;
+  mainImage: {
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+  publishedAt: string | null;
+  categories: Array<{
+    _id: string;
+    slug: Slug | null;
+    title: string | null;
+  }> | Array<never>;
+  author: {
+    name: string | null;
+    image: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+    slug: Slug | null;
+  } | null;
+}>;
+// Variable: FEED_QUERY
+// Query: *[  _type == "post" &&  defined(slug.current) &&  !(_id in path("drafts.**")) &&  publishedAt < now()]  | order(publishedAt desc, _createdAt desc)  [0...20]{    _id,    title,    slug,    publishedAt,    "description": coalesce(seo.description, pt::text(body), ""),    "author": author->name,    "categories": categories[]->title  }
+export type FEED_QUERYResult = Array<{
+  _id: string;
+  title: string | null;
+  slug: Slug | null;
+  publishedAt: string | null;
+  description: string;
+  author: string | null;
+  categories: Array<string | null> | null;
+}>;
 // Variable: POSTS_TOTAL_COUNT_QUERY
 // Query: count(*[  _type == "post" &&  defined(slug.current) &&  !(_id in path("drafts.**")) &&  publishedAt < now()])
 export type POSTS_TOTAL_COUNT_QUERYResult = number;
@@ -1065,26 +1118,51 @@ export type REDIRECTS_QUERYResult = Array<{
   permanent: boolean | null;
 }>;
 // Variable: OG_IMAGE_QUERY
-// Query: *[_id == $id][0]{    title,    "image": mainImage.asset->{      url,      metadata {        palette      }    }  }
+// Query: *[_id == $id][0]{    title,    "image": mainImage,    "palette": mainImage.asset->metadata.palette  }
 export type OG_IMAGE_QUERYResult = {
   title: null;
   image: null;
+  palette: null;
 } | {
   title: string | null;
   image: null;
+  palette: null;
 } | {
   title: string | null;
   image: {
-    url: string | null;
-    metadata: {
-      palette: SanityImagePalette | null;
-    } | null;
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
   } | null;
+  palette: SanityImagePalette | null;
+} | {
+  title: string | null;
+  image: {
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  palette: SanityImagePalette | null;
 } | null;
 // Variable: SITEMAP_QUERY
 // Query: *[    _type in ["page", "post", "author", "category"] &&    defined(slug.current) &&    !(_id in path("drafts.**")) &&    seo.noIndex != true  ] {    "href": select(      _type == "page" => "/" + slug.current,      _type == "post" && defined(publishedAt)   => "/blog/" + slug.current,      _type == "author" => "/authors/" + slug.current,      _type == "category" => "/category/" + slug.current    ),    _updatedAt  }[defined(href)]
 export type SITEMAP_QUERYResult = Array<{
-  href: string | null;
+  href: string;
   _updatedAt: string;
 }>;
 // Variable: CATEGORY_QUERY
@@ -1102,46 +1180,11 @@ export type CATEGORY_QUERYResult = {
   };
 } | null;
 // Variable: CATEGORY_POSTS_QUERY
-// Query: *[    _type == "post" &&    defined(slug.current) &&    !(_id in path("drafts.**")) &&    publishedAt < now() &&    $slug in categories[]->slug.current  ]  | order(publishedAt desc, _createdAt desc)[0...100]{    _id,    title,    slug,    body,    mainImage,    publishedAt,    "categories": coalesce(      categories[]->{        _id,        slug,        title      },      []    ),    author->{      name,      image,      slug    },    "seo": {      "title": coalesce(seo.title, title, ""),      "description": coalesce(seo.description,  ""),      "image": seo.image,      "noIndex": seo.noIndex == true    }  }
+// Query: *[  _type == "post" &&  defined(slug.current) &&  !(_id in path("drafts.**")) &&  publishedAt < now() && $slug in categories[]->slug.current]  | order(publishedAt desc, _createdAt desc)[0...100]{      _id,  title,  slug,  mainImage,  publishedAt,  "categories": coalesce(categories[]->{ _id, slug, title }, []),  author->{ name, image, slug }  }
 export type CATEGORY_POSTS_QUERYResult = Array<{
   _id: string;
   title: string | null;
   slug: Slug | null;
-  body: Array<{
-    _key: string;
-  } & HtmlBlock | {
-    _key: string;
-  } & YoutubeEmbed | {
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
-    listItem?: "bullet";
-    markDefs?: Array<{
-      href?: string;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  } | {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-    _key: string;
-  }> | null;
   mainImage: {
     asset?: {
       _ref: string;
@@ -1177,23 +1220,6 @@ export type CATEGORY_POSTS_QUERYResult = Array<{
     } | null;
     slug: Slug | null;
   } | null;
-  seo: {
-    title: string | "";
-    description: string | "";
-    image: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    } | null;
-    noIndex: boolean | false;
-  };
 }>;
 // Variable: ALL_CATEGORIES_QUERY
 // Query: *[_type == "category" && defined(slug.current)] | order(title asc) {    _id,    title,    slug,    description,    "seo": {      "title": coalesce(seo.title, title, ""),      "description": coalesce(seo.description, description, ""),      "image": seo.image,      "noIndex": seo.noIndex == true    }  }
@@ -1369,7 +1395,7 @@ export type AUTHOR_META_QUERYResult = {
 // Query: count(*[    _type == "post" &&    references($authorId) &&    defined(slug.current) &&    publishedAt < now()  ])
 export type AUTHOR_POSTS_COUNT_QUERYResult = number;
 // Variable: HOME_QUERY
-// Query: {  "startHere": *[_id == "siteSettings"][0].startHerePosts[]->{      _id,  title,  slug,  mainImage,  publishedAt,  categories[]->{ _id, title, slug },  author->{ name, slug, image }  },  "latest": *[    _type == "post" &&    defined(slug.current) &&    !(_id in coalesce(*[_id == "siteSettings"][0].startHerePosts[]._ref, []))  ] | order(_createdAt desc)[0...3]{      _id,  title,  slug,  mainImage,  publishedAt,  categories[]->{ _id, title, slug },  author->{ name, slug, image }  },  "authors": *[    _type == "author" && defined(slug.current) && defined(name)  ] | order(_createdAt asc){    _id,    name,    slug,    role,    image,    shortBio  },  "faqs": *[_id == "siteSettings"][0].homeFaqs[]->{    _id,    title,    body,    "text": pt::text(body)  }}
+// Query: {  "startHere": *[_id == "siteSettings"][0].startHerePosts[]->{      _id,  title,  slug,  mainImage,  publishedAt,  "categories": coalesce(categories[]->{ _id, slug, title }, []),  author->{ name, image, slug }  },  "latest": *[    _type == "post" &&    defined(slug.current) &&    !(_id in coalesce(*[_id == "siteSettings"][0].startHerePosts[]._ref, []))  ] | order(_createdAt desc)[0...3]{      _id,  title,  slug,  mainImage,  publishedAt,  "categories": coalesce(categories[]->{ _id, slug, title }, []),  author->{ name, image, slug }  },  "authors": *[    _type == "author" && defined(slug.current) && defined(name)  ] | order(_createdAt asc){    _id,    name,    slug,    role,    image,    shortBio  },  "faqs": *[_id == "siteSettings"][0].homeFaqs[]->{    _id,    title,    body,    "text": pt::text(body)  }}
 export type HOME_QUERYResult = {
   startHere: Array<{
     _id: string;
@@ -1391,12 +1417,11 @@ export type HOME_QUERYResult = {
     publishedAt: string | null;
     categories: Array<{
       _id: string;
-      title: string | null;
       slug: Slug | null;
-    }> | null;
+      title: string | null;
+    }> | Array<never>;
     author: {
       name: string | null;
-      slug: Slug | null;
       image: {
         asset?: {
           _ref: string;
@@ -1409,6 +1434,7 @@ export type HOME_QUERYResult = {
         crop?: SanityImageCrop;
         _type: "image";
       } | null;
+      slug: Slug | null;
     } | null;
   }> | null;
   latest: Array<{
@@ -1431,12 +1457,11 @@ export type HOME_QUERYResult = {
     publishedAt: string | null;
     categories: Array<{
       _id: string;
-      title: string | null;
       slug: Slug | null;
-    }> | null;
+      title: string | null;
+    }> | Array<never>;
     author: {
       name: string | null;
-      slug: Slug | null;
       image: {
         asset?: {
           _ref: string;
@@ -1449,6 +1474,7 @@ export type HOME_QUERYResult = {
         crop?: SanityImageCrop;
         _type: "image";
       } | null;
+      slug: Slug | null;
     } | null;
   }>;
   authors: Array<{
@@ -1516,21 +1542,23 @@ export type HOME_QUERYResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    "count(*[\n  _type == \"post\" &&\n  defined(slug.current) &&\n  !(_id in path(\"drafts.**\")) &&\n  publishedAt < now()\n])": POSTS_TOTAL_COUNT_QUERYResult;
-    "*[_type == \"post\" && defined(slug.current)]{ \n  \"slug\": slug.current\n}": POSTS_SLUGS_QUERYResult;
-    "*[_type == \"post\" && slug.current == $slug][0]{\n  _id,\n  _updatedAt,\n  slug,\n  title,\n  body,\n  mainImage,\n  publishedAt,\n  \"excerpt\": pt::text(body)[0..159],\n  \"seo\": {\n    \"title\": coalesce(seo.title, title, \"\"),\n    \"description\": coalesce(seo.description, pt::text(body)[0..159], \"\"),\n    \"image\": coalesce(seo.image, mainImage),\n    \"noIndex\": seo.noIndex == true\n  },\n  \"categories\": coalesce(\n    categories[]->{\n      _id,\n      slug,\n      title\n    },\n    []\n  ),\n  author->{\n    name,\n    image,\n    slug,\n    role,\n    socialLinks,\n  },\n  relatedPosts[]{\n    _key,\n    ...@->{_id, title, slug}\n  }\n}": POST_QUERYResult;
-    "*[_type == \"page\" && slug.current == $slug][0]{\n  ...,\n    \"seo\": {\n    \"title\": coalesce(seo.title, title, \"\"),\n    \"description\": coalesce(seo.description,  \"\"),\n    \"image\": seo.image,\n    \"noIndex\": seo.noIndex == true\n  },\n  content[]{\n    ...,\n    _type == \"faqs\" => {\n      ...,\n      faqs[]->{\n        _id,\n        title,\n        body,\n        \"text\": pt::text(body)\n      }\n    }\n  }\n}": PAGE_QUERYResult;
-    "\n  *[_type == \"redirect\" && isEnabled == true] {\n      source,\n      destination,\n      permanent\n  }\n": REDIRECTS_QUERYResult;
-    "\n  *[_id == $id][0]{\n    title,\n    \"image\": mainImage.asset->{\n      url,\n      metadata {\n        palette\n      }\n    }\n  }    \n": OG_IMAGE_QUERYResult;
-    "\n  *[\n    _type in [\"page\", \"post\", \"author\", \"category\"] &&\n    defined(slug.current) &&\n    !(_id in path(\"drafts.**\")) &&\n    seo.noIndex != true\n  ] {\n    \"href\": select(\n      _type == \"page\" => \"/\" + slug.current,\n      _type == \"post\" && defined(publishedAt)   => \"/blog/\" + slug.current,\n      _type == \"author\" => \"/authors/\" + slug.current,\n      _type == \"category\" => \"/category/\" + slug.current\n    ),\n    _updatedAt\n  }[defined(href)]\n": SITEMAP_QUERYResult;
-    "\n  *[_type == \"category\" && slug.current == $slug][0]{\n    _id,\n    title,\n    slug,\n    description,\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description, description, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": CATEGORY_QUERYResult;
-    "\n  *[\n    _type == \"post\" &&\n    defined(slug.current) &&\n    !(_id in path(\"drafts.**\")) &&\n    publishedAt < now() &&\n    $slug in categories[]->slug.current\n  ]\n  | order(publishedAt desc, _createdAt desc)[0...100]{\n    _id,\n    title,\n    slug,\n    body,\n    mainImage,\n    publishedAt,\n    \"categories\": coalesce(\n      categories[]->{\n        _id,\n        slug,\n        title\n      },\n      []\n    ),\n    author->{\n      name,\n      image,\n      slug\n    },\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description,  \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": CATEGORY_POSTS_QUERYResult;
-    "\n  *[_type == \"category\" && defined(slug.current)] | order(title asc) {\n    _id,\n    title,\n    slug,\n    description,\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description, description, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": ALL_CATEGORIES_QUERYResult;
-    "\n  *[\n    _type == \"author\" &&\n    defined(slug.current) &&\n    defined(name)\n  ] | order(_createdAt asc) {\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio,\n    expertise,\n    \"postCount\": count(*[\n      _type == \"post\" &&\n      references(^._id) &&\n      defined(slug.current) &&\n      publishedAt < now()\n    ])\n  }\n": AUTHORS_QUERYResult;
-    "\n  *[_type == \"author\" && defined(slug.current)] {\n    \"slug\": slug.current\n  }\n": AUTHORS_SLUGS_QUERYResult;
-    "\n  *[_type == \"author\" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio,\n    bio,\n    pullquote,\n    expertise,\n    socialLinks,\n    \"seo\": {\n      \"title\": coalesce(seo.title, name, \"\"),\n      \"description\": coalesce(seo.description, shortBio, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    },\n    \"featuredPosts\": featuredPosts[]-> {\n      _id,\n      title,\n      slug,\n      mainImage,\n      publishedAt,\n      \"excerpt\": pt::text(body)[0..160],\n      \"categories\": coalesce(categories[]->{ _id, slug, title }, [])\n    },\n    \"recentPosts\": *[\n      _type == \"post\" &&\n      references(^._id) &&\n      defined(slug.current) &&\n      publishedAt < now()\n    ] | order(publishedAt desc) [0...6] {\n      _id,\n      title,\n      slug,\n      mainImage,\n      publishedAt,\n      \"excerpt\": pt::text(body)[0..160],\n      \"categories\": coalesce(categories[]->{ _id, slug, title }, [])\n    }\n  }\n": AUTHOR_BY_SLUG_QUERYResult;
-    "\n  *[_type == \"author\" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    role,\n    shortBio,\n    \"seo\": {\n      \"title\": coalesce(seo.title, name, \"\"),\n      \"description\": coalesce(seo.description, shortBio, \"\")\n    }\n  }\n": AUTHOR_META_QUERYResult;
-    "\n  count(*[\n    _type == \"post\" &&\n    references($authorId) &&\n    defined(slug.current) &&\n    publishedAt < now()\n  ])\n": AUTHOR_POSTS_COUNT_QUERYResult;
-    "{\n  \"startHere\": *[_id == \"siteSettings\"][0].startHerePosts[]->{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  categories[]->{ _id, title, slug },\n  author->{ name, slug, image }\n\n  },\n  \"latest\": *[\n    _type == \"post\" &&\n    defined(slug.current) &&\n    !(_id in coalesce(*[_id == \"siteSettings\"][0].startHerePosts[]._ref, []))\n  ] | order(_createdAt desc)[0...3]{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  categories[]->{ _id, title, slug },\n  author->{ name, slug, image }\n\n  },\n  \"authors\": *[\n    _type == \"author\" && defined(slug.current) && defined(name)\n  ] | order(_createdAt asc){\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio\n  },\n  \"faqs\": *[_id == \"siteSettings\"][0].homeFaqs[]->{\n    _id,\n    title,\n    body,\n    \"text\": pt::text(body)\n  }\n}": HOME_QUERYResult;
+    "\n  *[\n  _type == \"post\" &&\n  defined(slug.current) &&\n  !(_id in path(\"drafts.**\")) &&\n  publishedAt < now()\n]\n  | order(publishedAt desc, _createdAt desc)\n  [$start...$end]{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  \"categories\": coalesce(categories[]->{ _id, slug, title }, []),\n  author->{ name, image, slug }\n\n  }\n": | POSTS_PAGE_QUERYResult;
+    "\n  *[\n  _type == \"post\" &&\n  defined(slug.current) &&\n  !(_id in path(\"drafts.**\")) &&\n  publishedAt < now()\n]\n  | order(publishedAt desc, _createdAt desc)\n  [0...20]{\n    _id,\n    title,\n    slug,\n    publishedAt,\n    \"description\": coalesce(seo.description, pt::text(body), \"\"),\n    \"author\": author->name,\n    \"categories\": categories[]->title\n  }\n": | FEED_QUERYResult;
+    "count(*[\n  _type == \"post\" &&\n  defined(slug.current) &&\n  !(_id in path(\"drafts.**\")) &&\n  publishedAt < now()\n])": | POSTS_TOTAL_COUNT_QUERYResult;
+    "*[_type == \"post\" && defined(slug.current)]{ \n  \"slug\": slug.current\n}": | POSTS_SLUGS_QUERYResult;
+    "*[_type == \"post\" && slug.current == $slug][0]{\n  _id,\n  _updatedAt,\n  slug,\n  title,\n  body,\n  mainImage,\n  publishedAt,\n  \"excerpt\": pt::text(body)[0..159],\n  \"seo\": {\n    \"title\": coalesce(seo.title, title, \"\"),\n    \"description\": coalesce(seo.description, pt::text(body)[0..159], \"\"),\n    \"image\": coalesce(seo.image, mainImage),\n    \"noIndex\": seo.noIndex == true\n  },\n  \"categories\": coalesce(\n    categories[]->{\n      _id,\n      slug,\n      title\n    },\n    []\n  ),\n  author->{\n    name,\n    image,\n    slug,\n    role,\n    socialLinks,\n  },\n  relatedPosts[]{\n    _key,\n    ...@->{_id, title, slug}\n  }\n}": | POST_QUERYResult;
+    "*[_type == \"page\" && slug.current == $slug][0]{\n  ...,\n    \"seo\": {\n    \"title\": coalesce(seo.title, title, \"\"),\n    \"description\": coalesce(seo.description,  \"\"),\n    \"image\": seo.image,\n    \"noIndex\": seo.noIndex == true\n  },\n  content[]{\n    ...,\n    _type == \"faqs\" => {\n      ...,\n      faqs[]->{\n        _id,\n        title,\n        body,\n        \"text\": pt::text(body)\n      }\n    }\n  }\n}": | PAGE_QUERYResult;
+    "\n  *[_type == \"redirect\" && isEnabled == true] {\n      source,\n      destination,\n      permanent\n  }\n": | REDIRECTS_QUERYResult;
+    "\n  *[_id == $id][0]{\n    title,\n    \"image\": mainImage,\n    \"palette\": mainImage.asset->metadata.palette\n  }\n": | OG_IMAGE_QUERYResult;
+    "\n  *[\n    _type in [\"page\", \"post\", \"author\", \"category\"] &&\n    defined(slug.current) &&\n    !(_id in path(\"drafts.**\")) &&\n    seo.noIndex != true\n  ] {\n    \"href\": select(\n      _type == \"page\" => \"/\" + slug.current,\n      _type == \"post\" && defined(publishedAt)   => \"/blog/\" + slug.current,\n      _type == \"author\" => \"/authors/\" + slug.current,\n      _type == \"category\" => \"/category/\" + slug.current\n    ),\n    _updatedAt\n  }[defined(href)]\n": | SITEMAP_QUERYResult;
+    "\n  *[_type == \"category\" && slug.current == $slug][0]{\n    _id,\n    title,\n    slug,\n    description,\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description, description, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": | CATEGORY_QUERYResult;
+    "\n  *[\n  _type == \"post\" &&\n  defined(slug.current) &&\n  !(_id in path(\"drafts.**\")) &&\n  publishedAt < now()\n && $slug in categories[]->slug.current]\n  | order(publishedAt desc, _createdAt desc)[0...100]{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  \"categories\": coalesce(categories[]->{ _id, slug, title }, []),\n  author->{ name, image, slug }\n\n  }\n": | CATEGORY_POSTS_QUERYResult;
+    "\n  *[_type == \"category\" && defined(slug.current)] | order(title asc) {\n    _id,\n    title,\n    slug,\n    description,\n    \"seo\": {\n      \"title\": coalesce(seo.title, title, \"\"),\n      \"description\": coalesce(seo.description, description, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    }\n  }\n": | ALL_CATEGORIES_QUERYResult;
+    "\n  *[\n    _type == \"author\" &&\n    defined(slug.current) &&\n    defined(name)\n  ] | order(_createdAt asc) {\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio,\n    expertise,\n    \"postCount\": count(*[\n      _type == \"post\" &&\n      references(^._id) &&\n      defined(slug.current) &&\n      publishedAt < now()\n    ])\n  }\n": | AUTHORS_QUERYResult;
+    "\n  *[_type == \"author\" && defined(slug.current)] {\n    \"slug\": slug.current\n  }\n": | AUTHORS_SLUGS_QUERYResult;
+    "\n  *[_type == \"author\" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio,\n    bio,\n    pullquote,\n    expertise,\n    socialLinks,\n    \"seo\": {\n      \"title\": coalesce(seo.title, name, \"\"),\n      \"description\": coalesce(seo.description, shortBio, \"\"),\n      \"image\": seo.image,\n      \"noIndex\": seo.noIndex == true\n    },\n    \"featuredPosts\": featuredPosts[]-> {\n      _id,\n      title,\n      slug,\n      mainImage,\n      publishedAt,\n      \"excerpt\": pt::text(body)[0..160],\n      \"categories\": coalesce(categories[]->{ _id, slug, title }, [])\n    },\n    \"recentPosts\": *[\n      _type == \"post\" &&\n      references(^._id) &&\n      defined(slug.current) &&\n      publishedAt < now()\n    ] | order(publishedAt desc) [0...6] {\n      _id,\n      title,\n      slug,\n      mainImage,\n      publishedAt,\n      \"excerpt\": pt::text(body)[0..160],\n      \"categories\": coalesce(categories[]->{ _id, slug, title }, [])\n    }\n  }\n": | AUTHOR_BY_SLUG_QUERYResult;
+    "\n  *[_type == \"author\" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    role,\n    shortBio,\n    \"seo\": {\n      \"title\": coalesce(seo.title, name, \"\"),\n      \"description\": coalesce(seo.description, shortBio, \"\")\n    }\n  }\n": | AUTHOR_META_QUERYResult;
+    "\n  count(*[\n    _type == \"post\" &&\n    references($authorId) &&\n    defined(slug.current) &&\n    publishedAt < now()\n  ])\n": | AUTHOR_POSTS_COUNT_QUERYResult;
+    "{\n  \"startHere\": *[_id == \"siteSettings\"][0].startHerePosts[]->{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  \"categories\": coalesce(categories[]->{ _id, slug, title }, []),\n  author->{ name, image, slug }\n\n  },\n  \"latest\": *[\n    _type == \"post\" &&\n    defined(slug.current) &&\n    !(_id in coalesce(*[_id == \"siteSettings\"][0].startHerePosts[]._ref, []))\n  ] | order(_createdAt desc)[0...3]{\n    \n  _id,\n  title,\n  slug,\n  mainImage,\n  publishedAt,\n  \"categories\": coalesce(categories[]->{ _id, slug, title }, []),\n  author->{ name, image, slug }\n\n  },\n  \"authors\": *[\n    _type == \"author\" && defined(slug.current) && defined(name)\n  ] | order(_createdAt asc){\n    _id,\n    name,\n    slug,\n    role,\n    image,\n    shortBio\n  },\n  \"faqs\": *[_id == \"siteSettings\"][0].homeFaqs[]->{\n    _id,\n    title,\n    body,\n    \"text\": pt::text(body)\n  }\n}": | HOME_QUERYResult;
   }
 }

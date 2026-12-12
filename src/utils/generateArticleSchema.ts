@@ -1,9 +1,10 @@
 import { urlFor } from "@/sanity/lib/image";
+import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import { siteConfig } from "@/lib/siteConfig";
 
 interface Author {
   name: string;
-  image?: any;
+  image?: SanityImageSource | null;
   slug?: { current: string };
   role?: string;
   socialLinks?: {
@@ -24,7 +25,7 @@ interface PostForSchema {
   seo?: {
     description?: string;
   };
-  mainImage?: any;
+  mainImage?: SanityImageSource | null;
   slug?: { current: string };
   wordCount?: number;
 }

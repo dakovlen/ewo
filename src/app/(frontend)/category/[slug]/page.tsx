@@ -1,4 +1,5 @@
-import { sanityFetch } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
+import { urlFor } from "@/sanity/lib/image";
 import { CATEGORY_QUERY, CATEGORY_POSTS_QUERY } from "@/sanity/lib/queries";
 import { PostCard } from "@/components/PostCard/PostCard";
 import { notFound } from "next/navigation";
@@ -13,17 +14,16 @@ type RouteProps = {
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const category = await sanityFetch({
+  const { data: category } = await sanityFetch({
     query: CATEGORY_QUERY,
     params: { slug },
-    revalidate: 3600,
-    tags: ["category"],
+    stega: false,
   });
 
   if (!category) return {};
 
   const canonicalUrl = `${siteConfig.baseUrl}/category/${slug}`;
-  const title = category.seo?.title || category.title;
+  const title = category.seo?.title || category.title || undefined;
   const description = category.seo?.description || category.description || "";
 
   return {
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
       locale: siteConfig.locale,
       type: "website",
       images: category.seo?.image
-        ? [{ url: category.seo.image, width: 1200, height: 630 }]
+        ? [{ url: urlFor(category.seo.image).width(1200).height(630).url(), width: 1200, height: 630 }]
         : [{ url: `${siteConfig.baseUrl}/og-image.jpg`, width: 1200, height: 630 }],
     },
     twitter: {
@@ -49,44 +49,30 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
       description,
       site: siteConfig.twitterHandle,
     },
-    ...(category.seo?.noIndex && { robots: { index: false, follow: true } }),
+    ...(category.seo?.noIndex ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
 export default async function Page({ params }: RouteProps) {
   const { slug } = await params;
 
-  const [category, posts] = await Promise.all([
-    sanityFetch({ query: CATEGORY_QUERY, params: { slug }, revalidate: 3600, tags: ["category"] }),
-    sanityFetch({ query: CATEGORY_POSTS_QUERY, params: { slug }, revalidate: 3600, tags: ["post", "author", "category"] }),
+  const [{ data: category }, { data: posts }] = await Promise.all([
+    sanityFetch({ query: CATEGORY_QUERY, params: { slug } }),
+    sanityFetch({ query: CATEGORY_POSTS_QUERY, params: { slug } }),
   ]);
 
-  if (!category || !posts || posts.length === 0) notFound();
+  if (!category || !posts.length) notFound();
 
   return (
     <>
-      <Hero
-        _key="hero-category"
-        _type="hero"
-        title={category.title}
-        text={[
-          {
-            _type: "block",
-            style: "normal",
-            markDefs: [],
-            _key: "desc",
-            children: [{ _type: "span", text: category.description || "", _key: "span1" }],
-          },
-        ]}
-        image={undefined}
-      />
-      <main className="container mx-auto px-5 py-8 md:p-10 flex-1">
+      <Hero title={category.title} text={category.description ?? ""} />
+      <div className="container mx-auto px-5 py-8 md:p-10 flex-1">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.map((post) => (
             <PostCard key={post._id} {...post} />
           ))}
         </div>
-      </main>
+      </div>
     </>
   );
 }
