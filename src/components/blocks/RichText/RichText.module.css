@@ -87,6 +87,15 @@
 
 .inner li {
   margin-bottom: 0.5em;
+  padding-inline-start: 0.25em;
+}
+
+.inner li::marker {
+  color: var(--ew-forest);
+}
+
+.inner ol > li::marker {
+  font-weight: 700;
 }
 
 .inner blockquote {

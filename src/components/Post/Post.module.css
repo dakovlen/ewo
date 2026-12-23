@@ -214,8 +214,40 @@
   padding-inline-start: 1.5em;
 }
 
+.body ul {
+  list-style: disc;
+}
+
+.body ol {
+  list-style: decimal;
+  padding-inline-start: 1.75em; /* місце для двоцифрових номерів «10.» */
+}
+
+/* Вкладені списки: інший маркер і менший відступ */
+.body ul ul {
+  list-style: circle;
+}
+
+.body ol ol {
+  list-style: lower-alpha;
+}
+
+.body li > ul,
+.body li > ol {
+  margin: 0.5em 0 0;
+}
+
 .body li {
   margin-bottom: 0.5em;
+  padding-inline-start: 0.25em;
+}
+
+.body li::marker {
+  color: var(--ew-forest);
+}
+
+.body ol > li::marker {
+  font-weight: 700;
 }
 
 .body blockquote {
