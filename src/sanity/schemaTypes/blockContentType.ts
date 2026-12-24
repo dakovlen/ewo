@@ -53,6 +53,13 @@ export const blockContentType = defineType({
                 title: 'URL',
                 name: 'href',
                 type: 'url',
+                description:
+                  'Links to elderlywisdom.org open in the same tab; other sites open in a new tab. You can also use a path like /blog/my-post.',
+                validation: (Rule) =>
+                  Rule.uri({
+                    allowRelative: true,
+                    scheme: ['http', 'https', 'mailto', 'tel'],
+                  }),
               },
             ],
           },
