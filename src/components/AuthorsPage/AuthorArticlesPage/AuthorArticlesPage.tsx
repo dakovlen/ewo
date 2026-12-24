@@ -31,7 +31,7 @@ export function AuthorArticlesPage({
   const authorSlug = author.slug?.current ?? "";
 
   return (
-    <main>
+    <div>
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <section className={styles.header}>
         <div className={styles.headerInner}>
@@ -110,6 +110,6 @@ export function AuthorArticlesPage({
           ← Back to {author.name}
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

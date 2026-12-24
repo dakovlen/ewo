@@ -103,7 +103,7 @@ export default function FreeJournalPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <main id="main-content">
+      <div>
         <JournalHero />
 
         <JournalTopics />
@@ -112,7 +112,7 @@ export default function FreeJournalPage() {
 
         <JournalTestimonial />
 
-      </main>
+      </div>
     </>
   );
 }

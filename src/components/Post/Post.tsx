@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Image from "next/image";
 import { PortableText, PortableTextComponents } from "next-sanity";
 import { components as baseComponents } from "@/sanity/portableTextComponents";
@@ -118,13 +118,16 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
-      <VideoSchema
-        body={body}
-        pageUrl={pageUrl}
-        defaultTitle={title ?? ""}
-        defaultDescription={seo?.description}
-        defaultUploadDate={publishedAt ?? undefined}
-      />
+      {/* VideoSchema робить запит до YouTube API — не блокуємо рендер статті */}
+      <Suspense fallback={null}>
+        <VideoSchema
+          body={body}
+          pageUrl={pageUrl}
+          defaultTitle={title ?? ""}
+          defaultDescription={seo?.description}
+          defaultUploadDate={publishedAt ?? undefined}
+        />
+      </Suspense>
 
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <header className={styles.header}>
