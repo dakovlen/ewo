@@ -25,7 +25,7 @@ export const components: PortableTextComponents = {
 
     youtubeEmbed: ({ value }) =>
       value?.url ? (
-        <YouTubeEmbed url={value.url} />
+        <YouTubeEmbed url={value.url} title={value.title} />
       ) : (
         <p>Invalid YouTube URL</p>
       ),

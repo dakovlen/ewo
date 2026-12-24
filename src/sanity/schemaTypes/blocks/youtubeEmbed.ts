@@ -16,14 +16,23 @@ export const youtubeEmbed = defineType({
           !value || YOUTUBE_URL_RE.test(value) ? true : 'Must be a valid YouTube video URL',
         ),
     }),
+    defineField({
+      name: 'title',
+      title: 'Video title',
+      description:
+        'Назва відео, як на YouTube. Її чують користувачі скрінрідерів на кнопці «Play» (необов\'язково, але бажано).',
+      type: 'string',
+      validation: (Rule) => Rule.max(120),
+    }),
   ],
   preview: {
     select: {
       url: 'url',
+      videoTitle: 'title',
     },
     prepare(selection) {
       return {
-        title: 'YouTube Video',
+        title: selection.videoTitle || 'YouTube Video',
         subtitle: selection.url,
       };
     },
