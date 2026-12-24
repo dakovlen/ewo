@@ -1,5 +1,5 @@
-import { sanityFetch } from "@/sanity/lib/client";
-import { getPostsQuery, POSTS_TOTAL_COUNT_QUERY } from "@/sanity/lib/queries";
+import { sanityFetch } from "@/sanity/lib/live";
+import { POSTS_PAGE_QUERY, POSTS_TOTAL_COUNT_QUERY } from "@/sanity/lib/queries";
 import { PostCard } from "@/components/PostCard/PostCard";
 import { notFound } from "next/navigation";
 import { Pagination } from "@/components/Pagination/Pagination";
@@ -47,43 +47,25 @@ export default async function Page({ searchParams }: Props) {
 
   const offset = (currentPage - 1) * POSTS_PER_PAGE;
 
-  const [posts, totalCount] = await Promise.all([
+  const [{ data: posts }, { data: totalCount }] = await Promise.all([
     sanityFetch({
-      query: getPostsQuery(offset, POSTS_PER_PAGE),
-      revalidate: 3600,
-      tags: ["post", "author", "category"],
+      query: POSTS_PAGE_QUERY,
+      params: { start: offset, end: offset + POSTS_PER_PAGE },
     }),
     sanityFetch({ query: POSTS_TOTAL_COUNT_QUERY }),
   ]);
 
   const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE);
-  if (!posts || posts.length === 0) notFound();
+  if (!posts.length) notFound();
 
   return (
     <>
       <Hero
-        _key="hero-section"
-        _type="hero"
         title="ElderlyWisdom Blog: Inspiring Reads for Seniors"
-        text={[
-          {
-            _type: "block",
-            style: "normal",
-            markDefs: [],
-            _key: "block1",
-            children: [
-              {
-                _type: "span",
-                text: "Discover a wealth of thoughtful articles dedicated to enriching life after 60. Explore engaging pieces on cultivating new hobbies and interests, fostering a sense of purpose, and finding joy in everyday moments.",
-                _key: "span1",
-              },
-            ],
-          },
-        ]}
-        image={undefined}
+        text="Discover a wealth of thoughtful articles dedicated to enriching life after 60. Explore engaging pieces on cultivating new hobbies and interests, fostering a sense of purpose, and finding joy in everyday moments."
       />
 
-      <main className="container mx-auto px-5 py-8 md:p-10 flex-1">
+      <div className="container mx-auto px-5 py-8 md:p-10 flex-1">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.map((post) => (
             <PostCard key={post._id} {...post} />
@@ -95,7 +77,7 @@ export default async function Page({ searchParams }: Props) {
           totalPages={totalPages}
           basePath="/blog"
         />
-      </main>
+      </div>
     </>
   );
 }

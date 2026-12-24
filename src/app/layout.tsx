@@ -1,7 +1,6 @@
 // src/app/layout.tsx
 
 import "@/app/globals.css";
-import Script from "next/script";
 import { Toaster } from "sonner";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";

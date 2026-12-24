@@ -11,9 +11,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export async function generateStaticParams() {
   const slugs = await client.fetch(AUTHORS_SLUGS_QUERY);
 
-  return (slugs ?? [])
-    .filter((s: { slug?: string | null }) => typeof s?.slug === "string")
-    .map(({ slug }: { slug: string }) => ({ slug }));
+  return (slugs ?? []).flatMap(({ slug }) => (slug ? [{ slug }] : []));
 }
 
 // ── Metadata ───────────────────────────────────────────────────────────────────

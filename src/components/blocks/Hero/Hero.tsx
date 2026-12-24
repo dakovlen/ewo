@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { PortableText } from "next-sanity";
-import type { PortableTextBlock } from "next-sanity";
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
+import type { ComponentProps } from "react";
 import { siteConfig } from "@/lib/siteConfig";
 import styles from "./Hero.module.css";
 
 type HeroProps = {
-  title?: string;
-  text?: PortableTextBlock[];
-  image?: SanityImageSource;
+  title?: string | null;
+  /** Простий рядок або Portable Text з Sanity (PageBuilder) */
+  text?: string | ComponentProps<typeof PortableText>["value"] | null;
   /** Головна кнопка. Якщо не задано — головною кнопкою є YouTube. */
   primaryCta?: { href: string; label: string };
 };
@@ -34,7 +33,9 @@ export function Hero({ title, text, primaryCta }: HeroProps = {}) {
         </h1>
 
         {/* Текст */}
-        {text ? (
+        {typeof text === "string" ? (
+          text && <p className={styles.text}>{text}</p>
+        ) : Array.isArray(text) && text.length ? (
           <div className={styles.text}>
             <PortableText value={text} />
           </div>

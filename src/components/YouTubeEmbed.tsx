@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Image from 'next/image'
 
 type YouTubeEmbedProps = {
   url: string
@@ -63,11 +64,12 @@ export function YouTubeEmbed({ url, title, className }: YouTubeEmbedProps) {
             className="absolute inset-0 w-full h-full flex items-center justify-center bg-black/30 hover:bg-black/40 transition cursor-pointer"
             aria-label="Play YouTube video"
           >
-            <img
+            <Image
               src={thumb}
               alt={title ? `${title} – thumbnail` : 'YouTube video thumbnail'}
-              className="w-full h-full object-cover brightness-95 transition"
-              loading="lazy"
+              fill
+              sizes="(min-width: 1024px) 760px, 100vw"
+              className="object-cover brightness-95 transition"
             />
             <div className="absolute flex items-center justify-center w-16 h-16 bg-white/80 backdrop-blur-md rounded-full shadow-md hover:scale-105 transition">
               <svg className="w-8 h-8 text-teal-700" fill="currentColor" viewBox="0 0 24 24">

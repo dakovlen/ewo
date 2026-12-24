@@ -1,9 +1,13 @@
 import Link from "next/link";
 import styles from "./Categories.module.css";
-import { POST_QUERYResult } from "@/sanity/types";
+type Category = {
+  _id: string;
+  title?: string | null;
+  slug?: { current?: string | null } | null;
+};
 
 type CategoriesProps = {
-  categories: NonNullable<POST_QUERYResult>["categories"];
+  categories: Category[] | null | undefined;
 };
 
 export function Categories({ categories }: CategoriesProps) {

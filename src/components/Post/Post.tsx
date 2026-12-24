@@ -13,6 +13,7 @@ import { extractHeadings, generateId } from "@/utils/extractHeadings";
 import { siteConfig } from "@/lib/siteConfig";
 import { POST_QUERYResult } from "@/sanity/types";
 import styles from "./Post.module.css";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 // ── Heading з anchor id ────────────────────────────────────────────────────────
 type HeadingLevel = 2 | 3 | 4;
@@ -32,7 +33,7 @@ function HeadingWithId({
   }
 
   const text = extractText(children);
-  const Tag = `h${level}` as keyof JSX.IntrinsicElements;
+  const Tag = `h${level}` as "h2" | "h3" | "h4";
   return <Tag id={generateId(text)}>{children}</Tag>;
 }
 
@@ -46,7 +47,7 @@ const extendedComponents: PortableTextComponents = {
     ),
   },
   block: {
-    ...(baseComponents.block || {}),
+    ...(typeof baseComponents.block === "object" ? baseComponents.block : {}),
     h2: (props) => <HeadingWithId level={2}>{props.children}</HeadingWithId>,
     h3: (props) => <HeadingWithId level={3}>{props.children}</HeadingWithId>,
     h4: (props) => <HeadingWithId level={4}>{props.children}</HeadingWithId>,
@@ -82,7 +83,7 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
     updatedAt: _updatedAt,
     author: author as Parameters<typeof generateArticleSchema>[0]["author"],
     mainImage,
-    slug: slug ?? undefined,
+    slug: slug?.current ? { current: slug.current } : undefined,
     seo: seo ?? undefined,
   });
 
@@ -115,14 +116,14 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
       {/* JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
       <VideoSchema
         body={body}
         pageUrl={pageUrl}
-        defaultTitle={title}
+        defaultTitle={title ?? ""}
         defaultDescription={seo?.description}
-        defaultUploadDate={publishedAt}
+        defaultUploadDate={publishedAt ?? undefined}
       />
 
       {/* ── Header ────────────────────────────────────────────────────────── */}
@@ -200,7 +201,7 @@ export function Post(props: NonNullable<POST_QUERYResult>) {
           before the contents list); CSS still shows the TOC on the left */}
       <div className={styles.contentGrid}>
         <div className={styles.body}>
-          <PortableText value={body} components={extendedComponents} />
+          <PortableText value={body ?? []} components={extendedComponents} />
 
           {/* Author card після тексту */}
           {author && (

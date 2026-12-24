@@ -1,39 +1,30 @@
 import { PortableText } from "next-sanity";
-import type { PortableTextBlock } from "@portabletext/types";
+import type { ComponentProps } from "react";
 import { FAQPage, WithContext } from "schema-dts";
 import styles from "./FAQs.module.css";
+import { serializeJsonLd } from "@/lib/jsonLd";
+
+type PortableTextValue = ComponentProps<typeof PortableText>["value"];
 
 type FAQItem = {
   _id: string;
-  title: string;
-  body?: PortableTextBlock[];
-  text: string;
+  title: string | null;
+  body?: PortableTextValue | null;
+  /** Відповідь plain text (pt::text(body)) — використовується для FAQPage schema */
+  text?: string | null;
 };
 
 type FAQsProps = {
   _key?: string;
-  title?: string;
-  faqs?: FAQItem[];
+  title?: string | null;
+  faqs?: FAQItem[] | null;
 };
 
-function ptToPlainText(blocks: PortableTextBlock[]): string {
-  return blocks
-    .map((block) => {
-      if (block._type !== "block" || !Array.isArray(block.children)) return "";
-      return (block.children as { text?: string }[])
-        .map((child) => child.text ?? "")
-        .join("");
-    })
-    .join(" ")
-    .trim();
-}
-
-function generateFaqSchema(faqs: FAQItem[] | undefined): WithContext<FAQPage> {
+function generateFaqSchema(faqs: FAQItem[]): WithContext<FAQPage> {
   const mainEntity = (faqs ?? [])
     .map((f) => {
       const name = f.title?.trim();
-      const answer =
-        f.text?.trim() || (f.body?.length ? ptToPlainText(f.body) : "");
+      const answer = f.text?.trim();
 
       if (!name || !answer) return null;
 
@@ -65,7 +56,7 @@ export function FAQs({ _key, title, faqs }: FAQsProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(faqSchema),
         }}
       />
 
@@ -93,7 +84,7 @@ export function FAQs({ _key, title, faqs }: FAQsProps) {
               </summary>
 
               <div className={styles.answer}>
-                {faq.body && faq.body.length > 0 ? (
+                {Array.isArray(faq.body) && faq.body.length > 0 ? (
                   <PortableText value={faq.body} />
                 ) : (
                   <p>{faq.text}</p>

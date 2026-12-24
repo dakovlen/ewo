@@ -49,7 +49,7 @@ export function Testimonials() {
         <div className={styles.grid}>
           {testimonials.map((item) => (
             <figure key={item.id} className={styles.card}>
-              <div className={styles.quoteMark} aria-hidden="true">"</div>
+              <div className={styles.quoteMark} aria-hidden="true">&ldquo;</div>
 
               <blockquote className={styles.quote} cite={commentUrl(item)}>
                 {item.quote}

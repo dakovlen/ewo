@@ -34,11 +34,11 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
     : `${siteConfig.baseUrl}/og-image.jpg`;
 
   return {
-    title: post.seo?.title || post.title,
+    title: post.seo?.title || post.title || undefined,
     description: post.seo?.description || post.title || "",
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: post.seo?.title || post.title,
+      title: post.seo?.title || post.title || undefined,
       description: post.seo?.description || post.title || "",
       url: canonicalUrl,
       siteName: siteConfig.name,
@@ -48,12 +48,12 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
     },
     twitter: {
       card: "summary_large_image",
-      title: post.seo?.title || post.title,
+      title: post.seo?.title || post.title || undefined,
       description: post.seo?.description || post.title || "",
       site: siteConfig.twitterHandle,
       images: [ogImageUrl],
     },
-    ...(post.seo?.noIndex && { robots: "noindex" }),
+    ...(post.seo?.noIndex ? { robots: "noindex" } : {}),
   };
 }
 

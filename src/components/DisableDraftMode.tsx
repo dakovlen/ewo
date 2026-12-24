@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useDraftModeEnvironment } from "next-sanity/hooks";
 
 export function DisableDraftMode() {
@@ -11,11 +12,12 @@ export function DisableDraftMode() {
   }
 
   return (
-    <a
+    <Link
       href="/api/draft-mode/disable"
+      prefetch={false}
       className="fixed bottom-4 right-4 bg-gray-50 px-4 py-2"
     >
       Disable Draft Mode
-    </a>
+    </Link>
   );
 }

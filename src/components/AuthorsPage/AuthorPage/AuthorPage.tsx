@@ -4,23 +4,12 @@ import { PortableText } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { components } from "@/sanity/portableTextComponents";
 import { AuthorPostCard } from "@/components/AuthorsPage/AuthorPostCard/AuthorPostCard";
+import type { AuthorPost } from "@/components/AuthorsPage/AuthorPostCard/AuthorPostCard";
 import { AuthorStructuredData } from "@/components/schema_org/AuthorStructuredData";
 import { siteConfig } from "@/lib/siteConfig";
 import styles from "./AuthorPage.module.css";
 
-type Post = {
-  _id: string;
-  title?: string | null;
-  slug?: { current?: string | null } | null;
-  mainImage?: unknown;
-  publishedAt?: string | null;
-  excerpt?: string | null;
-  categories?: Array<{
-    _id: string;
-    slug?: { current?: string | null } | null;
-    title?: string | null;
-  }> | null;
-};
+type Post = AuthorPost;
 
 type Author = {
   _id: string;
@@ -133,7 +122,7 @@ export function AuthorPage({ author }: Props) {
 
             {author.pullquote && (
               <blockquote className={styles.pullquote}>
-                <p>"{author.pullquote}"</p>
+                <p>&ldquo;{author.pullquote}&rdquo;</p>
               </blockquote>
             )}
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { urlFor } from "@/sanity/lib/image";
 import styles from "./AuthorPostCard.module.css";
 
-type Post = {
+export type AuthorPost = {
   _id: string;
   title?: string | null;
   slug?: { current?: string | null } | null;
@@ -21,7 +21,7 @@ type Post = {
 };
 
 type Props = {
-  post: Post;
+  post: AuthorPost;
   featured?: boolean;
 };
 
