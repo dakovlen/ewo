@@ -1,27 +1,39 @@
 import styles from "./Testimonial.module.css";
 
+// Раніше тут був вигаданий відгук («Margaret, 71, Columbus, Ohio»).
+// Вигадані відгуки суперечать правилам сайту та Google, тож замість нього —
+// чесна примітка від авторів: як користуватися журналом і що буде з email.
 export function JournalTestimonial() {
   return (
-    <section className={styles.section} aria-label="Reader testimonial">
+    <section className={styles.section} aria-labelledby="journal-note-heading">
       <div className={styles.container}>
-        <figure className={styles.figure}>
-          <span className={styles.decorativeQuote} aria-hidden="true">&ldquo;</span>
+        <div className={styles.figure}>
+          <h2 id="journal-note-heading" className={styles.heading}>
+            A note before you begin
+          </h2>
 
-          <blockquote className={styles.quote} cite="">
+          <div className={styles.quote}>
             <p>
-              My daughter and I hadn&rsquo;t talked — really talked — in years.
-              We sat down with Day&nbsp;4 of this journal on a Sunday afternoon
-              and ended up going through old photo albums together. She cried. I
-              cried. It was the best afternoon we&rsquo;ve had since her father
-              passed. I didn&rsquo;t expect a little PDF to do that.
+              There is no right way to use this journal. Do one day a week instead
+              of one a day, skip a day that doesn&rsquo;t fit your family, or start
+              in the middle. Many people find it easier to begin with a shared
+              memory than with a difficult conversation.
             </p>
-          </blockquote>
+            <p>
+              If a day brings up something painful, it is fine to put the journal
+              down and come back to it later.
+            </p>
+            <p>
+              The PDF arrives by email. You can unsubscribe from our emails at any
+              time.
+            </p>
+          </div>
 
-          <figcaption className={styles.attribution}>
-            <strong className={styles.name}>Margaret, 71</strong>
-            <span className={styles.location}>Columbus, Ohio</span>
-          </figcaption>
-        </figure>
+          <p className={styles.attribution}>
+            <span className={styles.name}>Solan Voss &amp; Margaret Ellis</span>
+            <span className={styles.location}>ElderlyWisdom.org</span>
+          </p>
+        </div>
       </div>
     </section>
   );
