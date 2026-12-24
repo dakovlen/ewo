@@ -57,7 +57,7 @@ export default async function Page({ params }: RouteProps) {
   if (!page) notFound();
 
   return (
-    <main id="main-content">
+    <div>
       {page.title && (
         <div className={styles.pageHeader}>
           <h1 className={styles.pageTitle}>{page.title}</h1>
@@ -71,6 +71,6 @@ export default async function Page({ params }: RouteProps) {
           content={page.content}
         />
       )}
-    </main>
+    </div>
   );
 }
