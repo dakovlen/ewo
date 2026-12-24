@@ -2,35 +2,12 @@
 
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
+import { extractYouTubeId } from '@/lib/youtubeId'
 
 type YouTubeEmbedProps = {
   url: string
   title?: string
   className?: string
-}
-
-/** Надійно витягуємо YouTube ID із різних форматів URL/ID */
-function extractYouTubeId(input: string): string | null {
-  try {
-    const url = new URL(input)
-    const host = url.hostname.replace(/^www\./, '')
-
-    if (host === 'youtu.be') return url.pathname.slice(1) || null
-
-    if (host.endsWith('youtube.com')) {
-      const v = url.searchParams.get('v')
-      if (v) return v
-      const m1 = url.pathname.match(/\/embed\/([^/?#]+)/)
-      if (m1) return m1[1]
-      const m2 = url.pathname.match(/\/shorts\/([^/?#]+)/)
-      if (m2) return m2[1]
-    }
-
-    const last = url.pathname.split('/').filter(Boolean).pop()
-    return last && /^[a-zA-Z0-9_-]{6,}$/.test(last) ? last : null
-  } catch {
-    return /^[a-zA-Z0-9_-]{6,}$/.test(input) ? input : null
-  }
 }
 
 export function YouTubeEmbed({ url, title, className }: YouTubeEmbedProps) {
@@ -43,7 +20,8 @@ export function YouTubeEmbed({ url, title, className }: YouTubeEmbedProps) {
 
   const videoTitle = title?.trim() || undefined
   const embedUrl = `https://www.youtube-nocookie.com/embed/${id}`
-  const thumb = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+  // hqdefault існує для будь-якого відео; maxresdefault часто дає 404
+  const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 
   return (
     <figure className={['not-prose w-full', className].filter(Boolean).join(' ')}>

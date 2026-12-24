@@ -153,6 +153,13 @@
             "type": "string"
           },
           "optional": true
+        },
+        "title": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
         }
       }
     }
@@ -822,6 +829,10 @@
                           {
                             "type": "string",
                             "value": "bullet"
+                          },
+                          {
+                            "type": "string",
+                            "value": "number"
                           }
                         ]
                       },
@@ -1355,6 +1366,10 @@
                         {
                           "type": "string",
                           "value": "bullet"
+                        },
+                        {
+                          "type": "string",
+                          "value": "number"
                         }
                       ]
                     },
@@ -2081,6 +2096,10 @@
                         {
                           "type": "string",
                           "value": "bullet"
+                        },
+                        {
+                          "type": "string",
+                          "value": "number"
                         }
                       ]
                     },
@@ -3031,6 +3050,10 @@
                     {
                       "type": "string",
                       "value": "bullet"
+                    },
+                    {
+                      "type": "string",
+                      "value": "number"
                     }
                   ]
                 },

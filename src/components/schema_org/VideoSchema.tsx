@@ -1,34 +1,15 @@
-// без 'use client' — це серверний компонент
+// Серверний компонент (async): будує VideoObject для кожного youtubeEmbed у статті.
+// Дані беруться з реального відео на YouTube (Data API). Якщо API недоступний —
+// fallback на дані статті з безпечним прев'ю hqdefault.
 import React from "react";
 import { serializeJsonLd } from "@/lib/jsonLd";
+import { extractYouTubeId } from "@/lib/youtubeId";
+import { getYouTubeVideos, type YouTubeVideo } from "@/lib/youtube";
 
 type PTBlock = {
   _type?: string;
   url?: string;
-  title?: string;
-  description?: string;
-  uploadDate?: string | Date;
 };
-
-function extractYouTubeId(input: string): string | null {
-  try {
-    const u = new URL(input);
-    const h = u.hostname.replace(/^www\./, "");
-    if (h === "youtu.be") return u.pathname.slice(1) || null;
-    if (h.endsWith("youtube.com")) {
-      const v = u.searchParams.get("v");
-      if (v) return v;
-      const m1 = u.pathname.match(/\/embed\/([^/?#]+)/);
-      if (m1) return m1[1];
-      const m2 = u.pathname.match(/\/shorts\/([^/?#]+)/);
-      if (m2) return m2[1];
-    }
-    const last = u.pathname.split("/").filter(Boolean).pop();
-    return last && /^[a-zA-Z0-9_-]{6,}$/.test(last) ? last : null;
-  } catch {
-    return /^[a-zA-Z0-9_-]{6,}$/.test(input) ? input : null;
-  }
-}
 
 function toISO(d?: string | Date) {
   if (!d) return undefined;
@@ -36,42 +17,58 @@ function toISO(d?: string | Date) {
   return isNaN(date.getTime()) ? undefined : date.toISOString();
 }
 
-function buildVideoObject(args: {
-  url: string;            // будь-який YouTube URL або ID
-  pageUrl?: string;       // канонічна сторінка вашого сайту
-  title: string;
-  description: string;
-  uploadDate?: string | Date;
-}) {
-  const id = extractYouTubeId(args.url);
-  if (!id) return null;
+function urls(id: string) {
+  return {
+    watchUrl: `https://www.youtube.com/watch?v=${id}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+    hqdefault: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+  };
+}
 
-  const watchUrl = `https://www.youtube.com/watch?v=${id}`;
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${id}`;
-  const thumbs = [
-    `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
-    `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-    `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
-  ];
-
+/** VideoObject з реальних даних YouTube. */
+function buildFromApi(
+  video: YouTubeVideo,
+  pageUrl: string | undefined
+): Record<string, unknown> {
+  const { watchUrl, embedUrl, hqdefault } = urls(video.id);
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     "@id": watchUrl,
-    url: args.pageUrl,                          // сторінка на вашому сайті
-    name: args.title,
-    description: args.description,              // важливо для GSC
-    uploadDate: toISO(args.uploadDate),         // важливо для GSC
-    thumbnailUrl: thumbs,
+    url: pageUrl,
+    name: video.title,
+    description: video.description,
+    uploadDate: video.publishedAt || undefined,
+    ...(video.duration ? { duration: video.duration } : {}),
+    thumbnailUrl: video.thumbnails.length ? video.thumbnails : [hqdefault],
     embedUrl,
     contentUrl: watchUrl,
     potentialAction: { "@type": "WatchAction", target: watchUrl },
-    width: 1280,
-    height: 720,
   };
 }
 
-export function VideoSchema(props: {
+/** VideoObject fallback — дані статті, прев'ю лише hqdefault (існує завжди). */
+function buildFallback(
+  id: string,
+  args: { pageUrl?: string; title: string; description: string; uploadDate?: string | Date }
+): Record<string, unknown> {
+  const { watchUrl, embedUrl, hqdefault } = urls(id);
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": watchUrl,
+    url: args.pageUrl,
+    name: args.title,
+    description: args.description,
+    uploadDate: toISO(args.uploadDate),
+    thumbnailUrl: [hqdefault],
+    embedUrl,
+    contentUrl: watchUrl,
+    potentialAction: { "@type": "WatchAction", target: watchUrl },
+  };
+}
+
+export async function VideoSchema(props: {
   body: unknown;
   pageUrl?: string;
   defaultTitle: string;
@@ -81,28 +78,46 @@ export function VideoSchema(props: {
   const { body, pageUrl, defaultTitle, defaultDescription, defaultUploadDate } = props;
 
   const blocks: PTBlock[] = Array.isArray(body) ? (body as PTBlock[]) : [];
-  const raw = blocks
-    .filter((b) => b?._type === "youtubeEmbed" && b.url)
-    .map((b) =>
-      buildVideoObject({
-        url: b.url!,
-        pageUrl,
-        title: b.title || defaultTitle,
-        description: b.description || defaultDescription || defaultTitle,
-        uploadDate: b.uploadDate || defaultUploadDate,
-      })
-    )
-    .filter(Boolean) as Record<string, unknown>[];
 
-  // невелика дедуплікація по @id (watchUrl)
-  const seen = new Set<string>();
-  const items = raw.filter((obj) => {
-    const id = obj["@id"];
-    if (typeof id !== "string") return true;
-    if (seen.has(id)) return false;
-    seen.add(id);
-    return true;
-  });
+  // Збираємо унікальні id усіх youtubeEmbed у тілі статті.
+  const uniqueIds = [
+    ...new Set(
+      blocks
+        .filter((b) => b?._type === "youtubeEmbed" && b.url)
+        .map((b) => extractYouTubeId(b.url!))
+        .filter((id): id is string => Boolean(id))
+    ),
+  ];
+
+  if (uniqueIds.length === 0) return null;
+
+  const videos = await getYouTubeVideos(uniqueIds);
+  // Порожня мапа означає, що API не консультувався (немає ключа / помилка) →
+  // fallback для всіх. Непорожня означає, що API відповів, тож відсутній у ній id —
+  // це приватне/видалене відео, яке треба пропустити.
+  const apiAvailable = videos.size > 0;
+
+  const items: Record<string, unknown>[] = [];
+
+  for (const id of uniqueIds) {
+    const video = videos.get(id);
+
+    if (video) {
+      // Приватне, видалене або невбудовуване — не виводимо взагалі.
+      if (!video.embeddable || video.privacyStatus === "private") continue;
+      items.push(buildFromApi(video, pageUrl));
+    } else if (!apiAvailable) {
+      items.push(
+        buildFallback(id, {
+          pageUrl,
+          title: defaultTitle,
+          description: defaultDescription || defaultTitle,
+          uploadDate: defaultUploadDate,
+        })
+      );
+    }
+    // else: API працює, але цього id немає у відповіді → пропускаємо.
+  }
 
   if (items.length === 0) return null;
 
