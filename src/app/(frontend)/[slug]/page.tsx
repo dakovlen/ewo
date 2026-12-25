@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageBuilder } from "@/components/PageBuilder";
+import { AboutTrust } from "@/components/AboutTrust/AboutTrust";
 import { sanityFetch } from "@/sanity/lib/live";
 import { PAGE_QUERY } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
@@ -56,21 +57,28 @@ export default async function Page({ params }: RouteProps) {
 
   if (!page) notFound();
 
-  return (
-    <div>
-      {page.title && (
-        <div className={styles.pageHeader}>
-          <h1 className={styles.pageTitle}>{page.title}</h1>
-        </div>
-      )}
+  const { slug } = await params;
+  const isAbout = slug === "about";
 
-      {page.content && (
-        <PageBuilder
-          documentId={page._id}
-          documentType={page._type}
-          content={page.content}
-        />
-      )}
-    </div>
+  return (
+    <>
+      <div className={isAbout ? styles.centered : undefined}>
+        {page.title && (
+          <div className={styles.pageHeader}>
+            <h1 className={styles.pageTitle}>{page.title}</h1>
+          </div>
+        )}
+
+        {page.content && (
+          <PageBuilder
+            documentId={page._id}
+            documentType={page._type}
+            content={page.content}
+          />
+        )}
+      </div>
+
+      {isAbout && <AboutTrust />}
+    </>
   );
 }

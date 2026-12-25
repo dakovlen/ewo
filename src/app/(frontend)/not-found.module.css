@@ -1,0 +1,103 @@
+/* 404 — Variant A (велика серифна цифра, Warm Editorial) */
+.wrap {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ew-cream);
+  padding: 72px 24px 96px;
+}
+
+.inner {
+  max-width: 600px;
+  text-align: center;
+}
+
+.code {
+  font-family: var(--ew-font-serif);
+  font-size: clamp(88px, 18vw, 150px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ew-forest-deep);
+  letter-spacing: -0.02em;
+}
+.dot {
+  color: var(--ew-gold);
+}
+
+.title {
+  margin-top: 12px;
+  font-family: var(--ew-font-serif);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  line-height: var(--ew-leading-tight);
+  color: var(--ew-text);
+}
+
+.text {
+  margin: 14px auto 0;
+  max-width: 460px;
+  font-family: var(--ew-font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ew-text-mid);
+}
+
+.actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Popular topics */
+.topics {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ew-cream-dark);
+}
+.topicsLabel {
+  font-family: var(--ew-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ew-text-light);
+}
+.topicsList {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.topicLink {
+  display: inline-block;
+  padding: 7px 15px;
+  border: 1px solid var(--ew-cream-dark);
+  border-radius: 999px;
+  background-color: #fff;
+  font-family: var(--ew-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ew-forest);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.topicLink:hover {
+  border-color: var(--ew-forest);
+  background-color: var(--ew-cream-mid);
+}
+.topicLink:focus-visible {
+  outline: 2px solid var(--ew-gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    padding: 56px 16px 72px;
+  }
+}

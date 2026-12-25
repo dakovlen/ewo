@@ -1,6 +1,7 @@
 import { sanityFetch } from "@/sanity/lib/live";
 import { ALL_CATEGORIES_QUERY } from "@/sanity/lib/queries";
 import { Hero } from "@/components/blocks/Hero/Hero";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -10,6 +11,7 @@ import { HealthIcon } from "@/components/icons/categories/Health";
 import { NutritionIcon } from "@/components/icons/categories/Nutrition";
 import { PuzzleBooksIcon } from "@/components/icons/categories/PuzzleBooks";
 import { WisdomIcon } from "@/components/icons/categories/Wisdom";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Categories | Elderly Wisdom",
@@ -33,13 +35,14 @@ export default async function Page() {
 
   return (
     <>
+      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Categories" }]} />
       <Hero
         title="Categories"
         text="Browse all categories on Elderly Wisdom. Select a topic to discover inspiring stories, helpful advice, and thoughtful reflections tailored for seniors."
       />
 
-      <div className="container mx-auto px-5 py-8 md:p-10 flex-1">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className={styles.wrap}>
+        <div className={styles.grid}>
           {categories.map((cat) => {
             if (!cat.slug?.current || !cat.title) return null;
             const Icon = categoryIcons[normalizeTitle(cat.title)] || DefaultIcon;
@@ -48,16 +51,16 @@ export default async function Page() {
               <Link
                 href={`/category/${cat.slug.current}`}
                 key={cat._id}
-                className="bg-white shadow-md rounded-2xl p-6 flex flex-col justify-between hover:shadow-xl transition-shadow border-1"
+                className={styles.card}
               >
-                <span className="flex items-center gap-3 mb-3">
-                  <Icon className="w-12 h-12 text-teal-600" />
-                  <h2 className="text-3xl font-semibold">{cat.title}</h2>
+                <span className={styles.cardHead}>
+                  <Icon className={styles.icon} />
+                  <h2 className={styles.cardTitle}>{cat.title}</h2>
                 </span>
-                <span className="text-gray-600 text-lg leading-relaxed mb-6 line-clamp-3">
+                <span className={styles.cardDesc}>
                   {cat.description || ""}
                 </span>
-                <span className="mt-auto inline-block text-center bg-teal-600 text-white px-4 py-2 rounded-xl hover:bg-teal-700 transition">
+                <span className={styles.cardCta}>
                   View Category
                 </span>
               </Link>

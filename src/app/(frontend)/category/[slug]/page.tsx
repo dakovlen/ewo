@@ -4,8 +4,10 @@ import { CATEGORY_QUERY, CATEGORY_POSTS_QUERY } from "@/sanity/lib/queries";
 import { PostCard } from "@/components/PostCard/PostCard";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/blocks/Hero/Hero";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
+import styles from "./page.module.css";
 
 type RouteProps = {
   params: Promise<{ slug: string }>;
@@ -65,9 +67,16 @@ export default async function Page({ params }: RouteProps) {
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Categories", href: "/category" },
+          { name: category.title ?? "Category" },
+        ]}
+      />
       <Hero title={category.title} text={category.description ?? ""} />
-      <div className="container mx-auto px-5 py-8 md:p-10 flex-1">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className={styles.wrap}>
+        <div className={styles.grid}>
           {posts.map((post) => (
             <PostCard key={post._id} {...post} />
           ))}

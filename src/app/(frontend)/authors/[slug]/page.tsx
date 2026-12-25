@@ -4,6 +4,7 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { client } from "@/sanity/lib/client";
 import { AUTHOR_BY_SLUG_QUERY, AUTHORS_SLUGS_QUERY } from "@/sanity/lib/queries";
 import { AuthorPage } from "@/components/AuthorsPage/AuthorPage/AuthorPage";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { siteConfig } from "@/lib/siteConfig";
 
 // ── Static params ──────────────────────────────────────────────────────────────
@@ -60,5 +61,18 @@ export default async function AuthorSlugPage({
 
   if (!author) notFound();
 
-  return <AuthorPage author={author} />;
+  return (
+    <>
+      <Breadcrumbs
+        tone="dark"
+        width="content"
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Authors", href: "/authors" },
+          { name: author.name ?? "Author" },
+        ]}
+      />
+      <AuthorPage author={author} />
+    </>
+  );
 }

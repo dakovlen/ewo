@@ -1,0 +1,96 @@
+/* E-E-A-T блок на /about */
+.section {
+  background-color: var(--ew-cream-mid);
+  border-top: 1px solid var(--ew-cream-dark);
+  padding-block: 56px 72px;
+  padding-inline: 24px;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-inline: 40px;
+  }
+}
+
+.inner {
+  max-width: var(--ew-container-content);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--ew-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ew-gold-dark, var(--ew-gold));
+}
+
+.heading {
+  margin-top: 8px;
+  font-family: var(--ew-font-serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: var(--ew-leading-tight);
+  color: var(--ew-text);
+}
+
+.links {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background-color: #fff;
+  border: 1px solid var(--ew-cream-dark);
+  border-radius: 12px;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  border-color: var(--ew-forest);
+  box-shadow: 0 10px 20px -8px rgba(26, 54, 38, 0.18);
+}
+.card:focus-visible {
+  outline: 2px solid var(--ew-gold);
+  outline-offset: 3px;
+}
+
+.cardTitle {
+  font-family: var(--ew-font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ew-text);
+}
+.cardText {
+  font-family: var(--ew-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ew-text-mid);
+}
+.cardArrow {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--ew-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ew-forest);
+}
+.cardArrow svg {
+  width: 16px;
+  height: 16px;
+}

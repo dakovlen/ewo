@@ -1,0 +1,192 @@
+/* Contact — Email як головна дія + канали (десктоп: картки / мобільний: рядки) */
+.wrap {
+  max-width: 920px;
+  margin-inline: auto;
+  text-align: left;
+}
+
+/* ── Головна дія: Email ────────────────────────────────────────── */
+.primary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background-color: var(--ew-forest);
+  color: #fff;
+  border-radius: 12px;
+  padding: 22px 24px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.primary:hover {
+  background-color: var(--ew-forest-dark);
+}
+.primary:focus-visible {
+  outline: 2px solid var(--ew-gold);
+  outline-offset: 3px;
+}
+
+.primaryIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+.primaryIcon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.primaryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.primaryTitle {
+  font-family: var(--ew-font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.primaryText {
+  font-family: var(--ew-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.primaryArrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--ew-gold);
+}
+.primaryArrow svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ── Канали ─────────────────────────────────────────────────────── */
+.channels {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  /* MOBILE (варіант B): вертикальний список рядків */
+  display: flex;
+  flex-direction: column;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--ew-cream-dark);
+  text-decoration: none;
+  color: var(--ew-text);
+}
+.channels li:last-child .channel {
+  border-bottom: none;
+}
+.channel:focus-visible {
+  outline: 2px solid var(--ew-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.chIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--ew-cream-mid);
+  color: var(--ew-forest);
+}
+.chIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.chBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.chTitle {
+  font-family: var(--ew-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ew-text);
+}
+.chText {
+  font-family: var(--ew-font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ew-text-mid);
+}
+
+.chArrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--ew-text-light);
+}
+.chArrow svg {
+  width: 18px;
+  height: 18px;
+}
+.channel:hover .chArrow {
+  color: var(--ew-forest);
+}
+
+/* DESKTOP (≥768, варіант A): сітка карток */
+@media (min-width: 768px) {
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .channel {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 28px 20px;
+    border: 1px solid var(--ew-cream-dark);
+    border-radius: 12px;
+    background-color: #fff;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  /* скидаємо мобільне правило last-child, щоб картка мала повну рамку */
+  .channels li:last-child .channel {
+    border-bottom: 1px solid var(--ew-cream-dark);
+  }
+  .channel:hover {
+    border-color: var(--ew-forest);
+    box-shadow: 0 10px 20px -8px rgba(26, 54, 38, 0.18);
+  }
+  .chIcon {
+    width: 58px;
+    height: 58px;
+  }
+  .chIcon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .chBody {
+    align-items: center;
+    gap: 4px;
+  }
+  .chArrow {
+    display: none;
+  }
+}

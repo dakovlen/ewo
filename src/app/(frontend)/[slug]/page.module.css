@@ -27,3 +27,21 @@
   line-height: var(--ew-leading-tight);
   color: var(--ew-text);
 }
+
+/* ── About: центрований контент (застосовується лише на /about) ── */
+.centered {
+  text-align: center;
+}
+/* звужуємо абзаци, щоб центрований текст читався рівними короткими рядками */
+.centered p {
+  max-width: 680px;
+  margin-inline: auto;
+}
+.centered img {
+  margin-inline: auto;
+}
+.centered ul,
+.centered ol {
+  display: inline-block;
+  text-align: left;
+}

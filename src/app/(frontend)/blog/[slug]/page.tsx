@@ -2,6 +2,7 @@ import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/live";
 import { POST_QUERY, POSTS_SLUGS_QUERY } from "@/sanity/lib/queries";
 import { Post } from "@/components/Post/Post";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { urlFor } from "@/sanity/lib/image";
 import { Metadata } from "next";
@@ -66,5 +67,24 @@ export default async function PostPage({ params }: RouteProps) {
 
   if (!post) notFound();
 
-  return <Post {...post} />;
+  const primaryCategory = post.categories?.[0];
+  const crumbs = [
+    { name: "Home", href: "/" },
+    ...(primaryCategory?.slug?.current && primaryCategory?.title
+      ? [
+          {
+            name: primaryCategory.title,
+            href: `/category/${primaryCategory.slug.current}`,
+          },
+        ]
+      : []),
+    { name: post.title ?? "Article" },
+  ];
+
+  return (
+    <>
+      <Breadcrumbs items={crumbs} />
+      <Post {...post} />
+    </>
+  );
 }
