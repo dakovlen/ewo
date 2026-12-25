@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import { extractYouTubeId } from '@/lib/youtubeId'
+import styles from './YouTubeEmbed.module.css'
 
 type YouTubeEmbedProps = {
   url: string
@@ -15,7 +16,7 @@ export function YouTubeEmbed({ url, title, className }: YouTubeEmbedProps) {
   const [isPlaying, setPlaying] = useState(false)
 
   if (!id) {
-    return <p className="text-red-600">Invalid YouTube URL or ID</p>
+    return <p className={styles.error}>Invalid YouTube URL or ID</p>
   }
 
   const videoTitle = title?.trim() || undefined
@@ -24,13 +25,13 @@ export function YouTubeEmbed({ url, title, className }: YouTubeEmbedProps) {
   const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 
   return (
-    <figure className={['not-prose w-full', className].filter(Boolean).join(' ')}>
-      <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-200">
+    <figure className={[styles.figure, className].filter(Boolean).join(' ')}>
+      <div className={styles.frame}>
         {isPlaying ? (
           <iframe
             src={`${embedUrl}?autoplay=1`}
             title={videoTitle || 'YouTube video'}
-            className="absolute inset-0 w-full h-full rounded-2xl"
+            className={styles.iframe}
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -40,7 +41,7 @@ export function YouTubeEmbed({ url, title, className }: YouTubeEmbedProps) {
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="absolute inset-0 w-full h-full flex items-center justify-center bg-black/30 hover:bg-black/40 transition cursor-pointer"
+            className={styles.playButton}
             aria-label={videoTitle ? `Play video: ${videoTitle}` : 'Play YouTube video'}
           >
             <Image
@@ -48,10 +49,10 @@ export function YouTubeEmbed({ url, title, className }: YouTubeEmbedProps) {
               alt=""
               fill
               sizes="(min-width: 1024px) 760px, 100vw"
-              className="object-cover brightness-95 transition"
+              className={styles.thumb}
             />
-            <div aria-hidden="true" className="absolute flex items-center justify-center w-16 h-16 bg-white/80 backdrop-blur-md rounded-full shadow-md hover:scale-105 transition">
-              <svg className="w-8 h-8 text-teal-700" fill="currentColor" viewBox="0 0 24 24">
+            <div aria-hidden="true" className={styles.playCircle}>
+              <svg className={styles.playIcon} fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </div>

@@ -1,0 +1,7 @@
+.button {
+  position: fixed;
+  bottom: 1rem; /* bottom-4 */
+  right: 1rem; /* right-4 */
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  background-color: #f9fafb; /* bg-gray-50 */
+}

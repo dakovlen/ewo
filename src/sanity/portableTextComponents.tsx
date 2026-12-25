@@ -4,13 +4,14 @@ import { PortableTextComponents } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { resolveLink } from "@/lib/resolveLink";
+import styles from "./portableTextComponents.module.css";
 
 export const components: PortableTextComponents = {
   types: {
     image: (props) =>
       props.value ? (
         <Image
-          className="rounded-lg not-prose w-full h-auto"
+          className={styles.image}
           src={urlFor(props.value)
             .width(600)
             .height(400)

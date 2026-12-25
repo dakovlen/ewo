@@ -3,6 +3,7 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { AUTHORS_QUERY } from "@/sanity/lib/queries";
 import { AuthorsList } from "@/components/AuthorsPage/AuthorsList/AuthorsList";
 import { Hero } from "@/components/blocks/Hero/Hero";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default async function AuthorsPage() {
 
   return (
     <>
+      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Authors" }]} />
       <Hero
         title="Meet Our Authors"
         text="Two authors write for ElderlyWisdom, both under pen names. Read who they are, what they write about and where their stories come from."

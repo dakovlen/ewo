@@ -4,9 +4,11 @@ import { PostCard } from "@/components/PostCard/PostCard";
 import { notFound } from "next/navigation";
 import { Pagination } from "@/components/Pagination/Pagination";
 import { Hero } from "@/components/blocks/Hero/Hero";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { blogMetadata } from "@/lib/metadata/blogMetadata";
 import { siteConfig } from "@/lib/siteConfig";
 import type { Metadata } from "next";
+import styles from "./page.module.css";
 
 const POSTS_PER_PAGE = 12;
 
@@ -60,13 +62,14 @@ export default async function Page({ searchParams }: Props) {
 
   return (
     <>
+      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog" }]} />
       <Hero
         title="ElderlyWisdom Blog: Inspiring Reads for Seniors"
         text="Discover a wealth of thoughtful articles dedicated to enriching life after 60. Explore engaging pieces on cultivating new hobbies and interests, fostering a sense of purpose, and finding joy in everyday moments."
       />
 
-      <div className="container mx-auto px-5 py-8 md:p-10 flex-1">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className={styles.wrap}>
+        <div className={styles.grid}>
           {posts.map((post) => (
             <PostCard key={post._id} {...post} />
           ))}

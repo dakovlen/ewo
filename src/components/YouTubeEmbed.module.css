@@ -1,0 +1,71 @@
+/* YouTube-плеєр (lazy) — відтворює поточний Tailwind */
+.figure {
+  width: 100%;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem; /* rounded-2xl */
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* shadow-lg */
+  border: 1px solid #e5e7eb; /* border-gray-200 */
+}
+
+.iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+}
+
+.playButton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.playButton:hover {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.thumb {
+  object-fit: cover;
+  filter: brightness(0.95);
+  transition: filter 0.15s ease;
+}
+
+.playCircle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem; /* w-16 */
+  height: 4rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px); /* backdrop-blur-md */
+  border-radius: 9999px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); /* shadow-md */
+  transition: transform 0.15s ease;
+}
+.playButton:hover .playCircle {
+  transform: scale(1.05); /* hover:scale-105 */
+}
+
+.playIcon {
+  width: 2rem; /* w-8 */
+  height: 2rem;
+  color: #0f766e; /* teal-700 */
+}
+
+.error {
+  color: #dc2626; /* text-red-600 */
+}

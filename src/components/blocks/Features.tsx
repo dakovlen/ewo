@@ -1,4 +1,5 @@
 import { PAGE_QUERYResult } from "@/sanity/types";
+import styles from "./Features.module.css";
 
 type FeaturesProps = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["content"]>[number],
@@ -7,23 +8,15 @@ type FeaturesProps = Extract<
 
 export function Features({ features, title }: FeaturesProps) {
   return (
-    <section className="container mx-auto flex flex-col gap-8 sm:gap-12 py-16 px-4 sm:px-6 lg:px-8">
-      {title ? (
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-center text-slate-800 max-w-4xl mx-auto text-pretty">
-          {title}
-        </h2>
-      ) : null}
+    <section className={styles.section}>
+      {title ? <h2 className={styles.title}>{title}</h2> : null}
 
       {Array.isArray(features) ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className={styles.grid}>
           {features.map((feature) => (
-            <div key={feature._key} className="flex flex-col gap-3">
-              <h3 className="text-xl sm:text-2xl font-semibold text-slate-800">
-                {feature.title}
-              </h3>
-              <p className="text-base sm:text-lg text-slate-600">
-                {feature.text}
-              </p>
+            <div key={feature._key} className={styles.item}>
+              <h3 className={styles.itemTitle}>{feature.title}</h3>
+              <p className={styles.itemText}>{feature.text}</p>
             </div>
           ))}
         </div>

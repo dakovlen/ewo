@@ -9,6 +9,7 @@ import { PAGE_QUERYResult } from "@/sanity/types";
 import { client } from "@/sanity/lib/client";
 import { createDataAttribute } from "next-sanity";
 import { useOptimistic } from "next-sanity/hooks";
+import styles from "./PageBuilder.module.css";
 
 type PageBuilderProps = {
   content: NonNullable<PAGE_QUERYResult>["content"];
@@ -52,7 +53,7 @@ export function PageBuilder({
         type: documentType,
         path: "content",
       }).toString()}
-      className="flex-1"
+      className={styles.root}
     >
       {blocks.map((block) => {
         const DragHandle = ({ children }: { children: React.ReactNode }) => (

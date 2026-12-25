@@ -2,6 +2,7 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import { PAGE_QUERYResult } from "@/sanity/types";
 import { stegaClean } from "next-sanity";
+import styles from "./SplitImage.module.css";
 
 type SplitImageProps = Extract<
   NonNullable<NonNullable<PAGE_QUERYResult>["content"]>[number],
@@ -11,24 +12,20 @@ type SplitImageProps = Extract<
 export function SplitImage({ title, image, orientation }: SplitImageProps) {
   return (
     <section
-      className="container mx-auto flex gap-8 py-16 data-[orientation='imageRight']:flex-row-reverse"
+      className={styles.section}
       data-orientation={stegaClean(orientation) || "imageLeft"}
     >
       {image ? (
         <Image
-          className="rounded-xl w-2/3 h-auto"
+          className={styles.image}
           src={urlFor(image).width(800).height(600).url()}
           width={800}
           height={600}
-          alt={title || 'Split image'}
+          alt={title || "Split image"}
         />
       ) : null}
-      <div className="w-1/3 flex items-center">
-        {title ? (
-          <h2 className="text-3xl mx-auto md:text-5xl lg:text-8xl font-light text-pink-500 text-pretty max-w-3xl">
-            {title}
-          </h2>
-        ) : null}
+      <div className={styles.textCol}>
+        {title ? <h2 className={styles.title}>{title}</h2> : null}
       </div>
     </section>
   );

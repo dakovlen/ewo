@@ -1,0 +1,19 @@
+/* Contact — секція з каналами звʼязку (Warm Editorial) */
+.section {
+  background-color: var(--ew-cream);
+  padding-block: 64px 80px;
+  padding-inline: 24px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-inline: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-block: 48px 56px;
+    padding-inline: 16px;
+  }
+}
